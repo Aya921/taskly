@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400&display=swap");
+@import "tailwindcss";
+
+
+
+ @theme static {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-roboto: "Roboto", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-default: #001848;
+  --color-background-default: #fafafa;
+  --color-background-surface: #f0f1f5;
+  --color-text-primary: #222529;
+  --color-status-error: #ba1a1a;
+  --color-status-success: #006844;
+
+  --color-palette-001: #434654;
+  --color-palette-002: #d7e2ff;
+  --color-palette-003: #f1f3ff;
+  --color-palette-004: #94a3b8;
+  --color-palette-005: rgb(4 27 60 / 70%);
+  --color-palette-006: rgb(195 198 214 / 30%);
+  --color-palette-007: #737685;
+  --color-palette-008: rgb(67 70 84 / 60%);
+  --color-palette-009: #64748b;
+  --color-palette-010: rgb(0 0 0 / 10%);
+  --color-palette-011: rgb(67 70 84 / 80%);
+  --color-palette-012: #4f5f7b;
+  --color-palette-013: #6b7280;
+  --color-palette-014: #e0e8ff;
+  --color-palette-015: rgb(4 27 60 / 40%);
+  --color-palette-016: rgb(195 198 214 / 10%);
+  --color-palette-017: #e8edff;
+  --color-palette-018: #dae2ff;
+  --color-palette-019: rgb(255 255 255 / 0%);
+  --color-palette-020: #004e32;
+  --color-palette-021: rgb(195 198 214 / 20%);
+  --color-palette-022: rgb(255 255 255 / 0%);
+  --color-palette-023: #0f172a;
+  --color-palette-024: rgb(241 243 255 / 30%);
+  --color-palette-025: rgb(67 70 84 / 50%);
+  --color-palette-026: rgb(4 27 60 / 60%);
+  --color-palette-027: #51617e;
+  --color-palette-028: rgb(67 70 84 / 40%);
+  --color-palette-029: rgb(0 82 204 / 10%);
+  --color-palette-030: #ffdad6;
+  --color-palette-031: rgb(0 82 204 / 20%);
+  --color-palette-032: #002113;
+  --color-palette-033: #93000a;
+  --color-palette-034: rgb(0 0 0 / 0%);
+  --color-palette-035: rgb(115 118 133 / 40%);
+  --color-palette-036: rgb(67 70 84 / 70%);
+  --color-palette-037: #cbd5e1;
+  --color-palette-038: rgb(0 61 155 / 5%);
+  --color-palette-039: rgb(0 104 68 / 10%);
+  --color-palette-040: rgb(195 198 214 / 15%);
+  --color-palette-041: #c3c6d6;
+  --color-palette-042: rgb(115 118 133 / 60%);
+  --color-palette-043: rgb(255 218 214 / 20%);
+  --color-palette-044: #005235;
+  --color-palette-045: rgb(195 198 214 / 50%);
+  --color-palette-046: #020617;
+  --color-palette-047: rgb(4 27 60 / 30%);
+  --color-palette-048: rgb(79 95 123 / 50%);
+  --color-palette-049: rgb(0 61 155 / 10%);
+  --color-palette-050: rgb(186 26 26 / 10%);
+  --color-palette-051: #8c97a7;
+  --color-palette-052: rgb(79 95 123 / 60%);
+  --color-palette-053: rgb(241 243 255 / 50%);
+  --color-palette-054: rgb(130 249 190 / 30%);
+  --color-palette-055: rgb(0 82 53 / 10%);
+  --color-palette-056: rgb(0 82 53 / 60%);
+  --color-palette-057: rgb(249 249 255 / 80%);
+  --color-palette-058: rgb(0 61 155 / 20%);
+  --color-palette-059: rgb(255 255 255 / 70%);
+  --color-palette-060: rgb(224 232 255 / 30%);
+  --color-palette-061: #d6e3ff;
+  --color-palette-062: rgb(4 27 60 / 20%);
+  --color-palette-063: #c1c1c1;
+  --color-palette-064: rgb(255 218 214 / 10%);
+  --color-palette-065: rgb(255 255 255 / 40%);
+  --color-palette-066: rgb(218 226 255 / 20%);
+  --color-palette-067: #f0f0f0;
+  --color-palette-068: rgb(226 232 240 / 50%);
+  --color-palette-069: rgb(0 61 155 / 30%);
+  --color-palette-070: #091c35;
+  --color-palette-071: rgb(232 237 255 / 50%);
+  --color-palette-072: rgb(249 249 255 / 20%);
+
+  --text-heading-h1: 30px;
+  --text-heading-h1--line-height: 36px;
+  --text-heading-h1--letter-spacing: -0.4px;
+  --text-heading-h1--font-weight: 600;
+
+  --text-heading-h2: 24px;
+  --text-heading-h2--line-height: 32px;
+  --text-heading-h2--letter-spacing: -0.3px;
+  --text-heading-h2--font-weight: 600;
+
+  --text-heading-h3: 20px;
+  --text-heading-h3--line-height: 28px;
+  --text-heading-h3--letter-spacing: -0.2px;
+  --text-heading-h3--font-weight: 700;
+
+  --text-heading-h3-2: 18px;
+  --text-heading-h3-2--line-height: 28px;
+  --text-heading-h3-2--letter-spacing: 0px;
+  --text-heading-h3-2--font-weight: 600;
+
+  --text-display-medium: 36px;
+  --text-display-medium--line-height: 40px;
+  --text-display-medium--letter-spacing: -0.5px;
+  --text-display-medium--font-weight: 600;
+
+  --text-body-large: 16px;
+  --text-body-large--line-height: 24px;
+  --text-body-large--letter-spacing: 0px;
+  --text-body-large--font-weight: 400;
+
+  --text-body-medium: 14px;
+  --text-body-medium--line-height: 20px;
+  --text-body-medium--letter-spacing: 0px;
+  --text-body-medium--font-weight: 500;
+
+  --text-body-medium-2: 14px;
+  --text-body-medium-2--line-height: 20px;
+  --text-body-medium-2--letter-spacing: 0px;
+  --text-body-medium-2--font-weight: 400;
+
+  --text-body-medium-3: 14px;
+  --text-body-medium-3--line-height: 20px;
+  --text-body-medium-3--letter-spacing: 0px;
+  --text-body-medium-3--font-weight: 500;
+
+  --text-body-small: 12px;
+  --text-body-small--line-height: 18px;
+  --text-body-small--letter-spacing: 0px;
+  --text-body-small--font-weight: 500;
+
+  --text-body-small-2: 12px;
+  --text-body-small-2--line-height: 18px;
+  --text-body-small-2--letter-spacing: 0px;
+  --text-body-small-2--font-weight: 400;
+
+  --text-label-large: 16px;
+  --text-label-large--line-height: 24px;
+  --text-label-large--letter-spacing: 0px;
+  --text-label-large--font-weight: 700;
+
+  --text-label-medium: 14px;
+  --text-label-medium--line-height: 20px;
+  --text-label-medium--letter-spacing: 0px;
+  --text-label-medium--font-weight: 600;
+
+  --text-label-medium-2: 12px;
+  --text-label-medium-2--line-height: 16px;
+  --text-label-medium-2--letter-spacing: 0px;
+  --text-label-medium-2--font-weight: 700;
+
+  --text-caption: 11px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: 0px;
+  --text-caption--font-weight: 700;
+
+  --text-caption-2: 11px;
+  --text-caption-2--line-height: 16px;
+  --text-caption-2--letter-spacing: 0px;
+  --text-caption-2--font-weight: 400;
+
+  --text-micro: 10px;
+  --text-micro--line-height: 15px;
+  --text-micro--letter-spacing: 0px;
+  --text-micro--font-weight: 700;
+
+  --text-micro-2: 10px;
+  --text-micro-2--line-height: 15px;
+  --text-micro-2--letter-spacing: 0px;
+  --text-micro-2--font-weight: 400;
+
+  --text-micro-3: 9px;
+  --text-micro-3--line-height: 14px;
+  --text-micro-3--letter-spacing: 0px;
+  --text-micro-3--font-weight: 700;
+
+  --text-micro-4: 8px;
+  --text-micro-4--line-height: 12px;
+  --text-micro-4--letter-spacing: 0px;
+  --text-micro-4--font-weight: 700;
+
+  --text-micro-5: 7px;
+  --text-micro-5--line-height: 10.5px;
+  --text-micro-5--letter-spacing: 0px;
+  --text-micro-5--font-weight: 700;
+
+  --text-micro-6: 4px;
+  --text-micro-6--line-height: normal;
+  --text-micro-6--letter-spacing: 0px;
+  --text-micro-6--font-weight: 400;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-default);
+    color: var(--color-text-primary);
+  }
+}
