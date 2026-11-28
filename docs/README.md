@@ -18,5 +18,4 @@
 | 14 | DatePicker | Date input (`mm/dd/yyyy`) with a calendar trigger for picking a single date. | Add New Epic (Deadline), Add New Task popup (Due Date) | ![DatePicker](./screenshots/date_input.png) |
 | 15 | PasswordRequirements | Live checklist showing which password rules the typed password satisfies. | Sign Up, Reset Password | ![PasswordRequirements](./screenshots/password_req.png) |
 | 16 | BackLink | Arrow + text link that returns the user to the Login page. | Forgot Password, Reset Password | ![BackLink](./screenshots/back_link.png) |
-| 17 | AuthCard | Centered card container on a plain background with the logo in the top-left corner. | All auth pages, Accept Invitation | ![AuthCard](./screenshots/auth_card.png) |
-| 18 | BottomNavBar | Mobile-only bottom navigation for the active project (Epics, Tasks, Projects, Members, Details). | All mobile app screens | ![BottomNavBar](./screenshots/btn_navbar.png) |
+| 17 | BottomNavBar | Mobile-only bottom navigation for the active project (Epics, Tasks, Projects, Members, Details). | All mobile app screens | ![BottomNavBar](./screenshots/btn_navbar.png) |
