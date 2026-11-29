@@ -1,9 +1,9 @@
+import { RouterProvider } from "react-router";
+import { router } from "./routes/app_routes";
+
 function App() {
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center">
-      
-      <h2>Taskly</h2>
-    </div>
+    <RouterProvider router={router}/>
   );
 }
 
