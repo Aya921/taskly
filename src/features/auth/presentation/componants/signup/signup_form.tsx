@@ -4,7 +4,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, type TSignupSchema } from "../../types/password_schema";
 import clsx from "clsx";
-
+import { registerUseCase } from "../../../../../di/auth_di";
 
 export function SignupForm() {
   const { register, handleSubmit,control,formState:{errors,isValid} } = useForm<TSignupSchema>({
@@ -23,9 +23,22 @@ export function SignupForm() {
 
 
 
-  const submitForm: SubmitHandler<TSignupSchema> = (data) => {
+  const submitForm: SubmitHandler<TSignupSchema> = async(data) => {
     // TODO: Implement signup logic
     console.log(data);
+    try {
+      const response = await registerUseCase.execute(data);
+      if (response.success) {
+        console.log("Signup successful");
+      } else {
+        console.log("error",response.error);
+        
+      }
+    } catch (error) {
+
+      console.log("catch error here",error);
+  };
+    
   };
   return (
     <form
