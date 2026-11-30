@@ -1,9 +1,7 @@
+import { Outlet } from "react-router";
 import Logo from "../../../../assets/images/logo.svg?react";
-import { HeaderWithDescription } from "../../../../shared/components/header_with_description";
-import { SignupForm } from "../componants/signup/signup_form";
-type AuthLayoutProps = {
-  children: React.ReactNode;
-};
+
+
 
 export function AuthLayout() {
   return (
@@ -16,19 +14,7 @@ export function AuthLayout() {
         <div className="flex items-center justify-center w-full max-w-[576px] flex-col p-[24px] md:p-[48px] md:shadow-card">
           {/* card header */}
 
-          <HeaderWithDescription
-            title={"Create your workspace"}
-            description={"Join the curated environment for institutional trust and task precision."}
-          />
-
-          {/*  form */}
-
-          <SignupForm />
-
-          <p className="text-body-medium-2 pt-[48px]">
-            {"Already have account? "}
-            <button className="text-label-medium cursor-pointer">{"Login"}</button>
-          </p>
+        <Outlet/>
         </div>
       </div>
     </div>
