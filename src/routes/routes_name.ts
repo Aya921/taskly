@@ -1,5 +1,4 @@
-export const RoutesName={
-    "home":"/",
-    "signup":"/auth/signup"
-
-}
+export const RoutesName = {
+  home: "/",
+  signup: "/auth/signup",
+};

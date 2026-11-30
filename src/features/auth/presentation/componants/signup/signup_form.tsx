@@ -7,23 +7,24 @@ import clsx from "clsx";
 import { registerUseCase } from "../../../../../di/auth_di";
 
 export function SignupForm() {
-  const { register, handleSubmit,control,formState:{errors,isValid} } = useForm<TSignupSchema>({
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors, isValid },
+  } = useForm<TSignupSchema>({
     resolver: zodResolver(signupSchema),
     mode: "onChange",
-    defaultValues:{
-      name:"",
-      email:"",
-      password:"",
-      confirmPassword:"",
-      jobTitle:"",
-    }
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      jobTitle: "",
+    },
   });
 
-  
-
-
-
-  const submitForm: SubmitHandler<TSignupSchema> = async(data) => {
+  const submitForm: SubmitHandler<TSignupSchema> = async (data) => {
     // TODO: Implement signup logic
     console.log(data);
     try {
@@ -31,14 +32,11 @@ export function SignupForm() {
       if (response.success) {
         console.log("Signup successful");
       } else {
-        console.log("error",response.error);
-        
+        console.log("error", response.error);
       }
     } catch (error) {
-
-      console.log("catch error here",error);
-  };
-    
+      console.log("catch error here", error);
+    }
   };
   return (
     <form
@@ -51,7 +49,6 @@ export function SignupForm() {
         hint="3-50 characters, letters only."
         register={register("name")}
         error={errors.name?.message}
-        
       />
       <InputField
         label="Email"
@@ -89,9 +86,7 @@ export function SignupForm() {
         type="submit"
         disabled={!isValid}
         className={clsx(
-          `cursor-pointer w-full rounded-[8px] bg-linear-to-r from-[#003D9B] to-[#0052CC] 
-          py-[12px] text-label-large text-background-default ${!isValid ? "opacity-50 cursor-not-allowed" : ""}`
-         
+          `w-full cursor-pointer rounded-[8px] bg-linear-to-r from-[#003D9B] to-[#0052CC] py-[12px] text-label-large text-background-default ${!isValid ? "cursor-not-allowed opacity-50" : ""}`,
         )}
       >
         Create Account

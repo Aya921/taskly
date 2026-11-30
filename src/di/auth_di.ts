@@ -3,8 +3,8 @@ import { AuthDataSourceImp } from "../features/auth/api/data_source/auth_data_so
 import { AuthRepoImp } from "../features/auth/data/repo/auth_repo_imp";
 import { RegisterUseCase } from "../features/auth/domain/use_case/register_useCase";
 
-const apiService=new AuthService();
-const authDataSourceImp=new AuthDataSourceImp(apiService)
-const authRepoImp=new AuthRepoImp(authDataSourceImp)
+const apiService = new AuthService();
+const authDataSourceImp = new AuthDataSourceImp(apiService);
+const authRepoImp = new AuthRepoImp(authDataSourceImp);
 
-export const registerUseCase= new RegisterUseCase(authRepoImp)
+export const registerUseCase = new RegisterUseCase(authRepoImp);

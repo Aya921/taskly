@@ -3,12 +3,11 @@ import type { IAuthDataSource } from "../data_source/auth_data_source";
 import type { RegisterRequestEntity } from "../../domain/entity/register_request_entity";
 import type { ApiResponse } from "../../../../types/api_response";
 export class AuthRepoImp implements IAuthRepo {
-    private readonly authDataSource: IAuthDataSource;
-    constructor(authDataSource: IAuthDataSource) {
-        this.authDataSource = authDataSource;
-    }
-    register(request: RegisterRequestEntity): Promise<ApiResponse<void>> {
-        return this.authDataSource.register(request);
-    }
-
+  private readonly authDataSource: IAuthDataSource;
+  constructor(authDataSource: IAuthDataSource) {
+    this.authDataSource = authDataSource;
+  }
+  register(request: RegisterRequestEntity): Promise<ApiResponse<void>> {
+    return this.authDataSource.register(request);
+  }
 }
