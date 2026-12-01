@@ -1,4 +1,4 @@
-export type SignupRequestDto = {
+export type SignupRequestDTO = {
   email: string;
   password: string;
   data: {

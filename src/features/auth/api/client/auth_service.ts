@@ -1,8 +1,8 @@
-import type { SignupRequestDto } from "../dto/signup_request_dto";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
+import type { SignupRequestDTO } from "../dto/signup_request_dto";
 
 export class AuthService {
-  async register(req: SignupRequestDto) {
+  async register(req: SignupRequestDTO) {
     return fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/signup`, {
       method: "POST",
       body: JSON.stringify(req),
@@ -28,6 +28,20 @@ export class AuthService {
           Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
         },
       },
+    );
+  }
+
+  async refresh(refreshToken: string) {
+    return fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
+        body: JSON.stringify({ refresh_token: refreshToken }),
+      }
     );
   }
 }

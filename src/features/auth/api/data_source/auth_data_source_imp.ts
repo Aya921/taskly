@@ -4,6 +4,9 @@ import type { RegisterRequestEntity } from "../../domain/entity/register_request
 import { AuthService } from "../client/auth_service";
 import { toSignupBody } from "../mapper/to_signup_request";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
+import type { LoginResponseEntity } from "../../domain/entity/login_response";
+import type { LoginResponseDTO } from "../dto/login_response/login_response_dto";
+import  { toLoginResponse } from "../../api/mapper/to_login_response";
 
 export class AuthDataSourceImp implements IAuthDataSource {
   private readonly authService: AuthService;
@@ -36,10 +39,10 @@ export class AuthDataSourceImp implements IAuthDataSource {
     }
   }
 
-  async login(request: LoginRequestEntity): Promise<ApiResponse<void>> {
+  async login(request: LoginRequestEntity): Promise<ApiResponse<LoginResponseEntity>> {
     try {
-      const response = await this.authService.login(request);
-      const data = await response.json();
+      const response = await this.authService.login(request) ;
+      const data = await response.json() ;
       if (!response.ok) {
         return {
           success: false,
@@ -50,12 +53,24 @@ export class AuthDataSourceImp implements IAuthDataSource {
             "Login failed",
         };
       }
-      return { success: true };
+      return { success: true ,data: toLoginResponse(data as LoginResponseDTO)};
     } catch (e) {
       return {
         success: false,
         error: e instanceof Error ? e.message : "Unknown error",
       };
+    }
+  }
+  async refresh(refreshToken: string): Promise<ApiResponse<LoginResponseEntity>> {
+    try {
+      const response = await this.authService.refresh(refreshToken);
+      const data = await response.json();
+      if (!response.ok) {
+        return { success: false, error: data.error };
+      }
+      return { success: true, data: toLoginResponse(data as LoginResponseDTO) };
+    } catch (e) {
+      return { success: false, error: e instanceof Error ? e.message : "Unknown error" };
     }
   }
 }
