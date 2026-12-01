@@ -2,9 +2,11 @@ import { AuthService } from "../features/auth/api/client/auth_service";
 import { AuthDataSourceImp } from "../features/auth/api/data_source/auth_data_source_imp";
 import { AuthRepoImp } from "../features/auth/data/repo/auth_repo_imp";
 import { RegisterUseCase } from "../features/auth/domain/use_case/register_useCase";
+import { LoginUseCase } from "../features/auth/domain/use_case/login_useCase";
 
 const apiService = new AuthService();
 const authDataSourceImp = new AuthDataSourceImp(apiService);
 const authRepoImp = new AuthRepoImp(authDataSourceImp);
 
 export const registerUseCase = new RegisterUseCase(authRepoImp);
+export const loginUseCase = new LoginUseCase(authRepoImp);

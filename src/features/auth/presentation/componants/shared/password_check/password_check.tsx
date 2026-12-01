@@ -1,6 +1,6 @@
 import { PasswordCheckItem } from "./password_check_item";
 import { useWatch, type Control } from "react-hook-form";
-import type { TSignupSchema } from "../../../types/password_schema";
+import type { TSignupSchema } from "../../../types/signup_schema";
 import { passwordRules } from "../../../types/password_rule_type";
 
 type PasswordCheckProps = {

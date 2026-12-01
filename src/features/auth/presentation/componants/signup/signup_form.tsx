@@ -2,7 +2,7 @@ import { InputField } from "../../../../../shared/components/input_field";
 import { PasswordCheck } from "../shared/password_check/password_check";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { signupSchema, type TSignupSchema } from "../../types/password_schema";
+import { signupSchema, type TSignupSchema } from "../../types/signup_schema";
 import { Button } from "../../../../../shared/components/button";
 import { registerUseCase } from "../../../../../di/auth_di";
 import { useState } from "react";
@@ -29,8 +29,6 @@ export function SignupForm() {
   });
 
   const submitForm: SubmitHandler<TSignupSchema> = async (data) => {
-
-    
     setIsLoading(true);
     setError("");
 
@@ -92,12 +90,15 @@ export function SignupForm() {
 
       <PasswordCheck control={control} />
 
-     <Button isValid={isValid} 
-     onClick={handleSubmit(submitForm)} 
-     type="submit"
-     loading={isLoading}
-     error={error}
-     >Create Account</Button>
+      <Button
+        isValid={isValid}
+        onClick={handleSubmit(submitForm)}
+        type="submit"
+        loading={isLoading}
+        error={error}
+      >
+        Create Account
+      </Button>
     </form>
   );
 }
