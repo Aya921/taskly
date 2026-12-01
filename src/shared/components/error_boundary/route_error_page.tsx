@@ -1,5 +1,5 @@
 import { useRouteError } from "react-router";
-import { ErrorMessage } from "../error_message";
+import { ErrorMessage } from "./error_message";
 
 export function RouteErrorPage() {
   const error = useRouteError();

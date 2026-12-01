@@ -1,5 +1,5 @@
 import type { FallbackProps } from "react-error-boundary";
-import { ErrorMessage } from "../error_message";
+import { ErrorMessage } from "./error_message";
 
 export function ErrorFallBack({
   resetErrorBoundary,

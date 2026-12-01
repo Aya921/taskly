@@ -3,10 +3,14 @@ import { PasswordCheck } from "../shared/password_check/password_check";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, type TSignupSchema } from "../../types/password_schema";
-import clsx from "clsx";
+import { Button } from "../../../../../shared/components/button";
 import { registerUseCase } from "../../../../../di/auth_di";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export function SignupForm() {
+  const [error, setError] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const {
     register,
     handleSubmit,
@@ -25,19 +29,25 @@ export function SignupForm() {
   });
 
   const submitForm: SubmitHandler<TSignupSchema> = async (data) => {
-    // TODO: Implement signup logic
-    console.log(data);
-    try {
-      const response = await registerUseCase.execute(data);
-      if (response.success) {
-        console.log("Signup successful");
-      } else {
-        console.log("error", response.error);
-      }
-    } catch (error) {
-      console.log("catch error here", error);
+
+    
+    setIsLoading(true);
+    setError("");
+
+    const response = await registerUseCase.execute(data);
+    setIsLoading(false);
+    if (response.success) {
+      // go to login page
+
+      console.log("Signup successful");
+    } else {
+      toast.error(
+        response.error ??
+          "Something went wrong when signing up Please Try Again Later",
+      );
     }
   };
+
   return (
     <form
       className="flex w-full flex-col gap-[24px]"
@@ -82,15 +92,12 @@ export function SignupForm() {
 
       <PasswordCheck control={control} />
 
-      <button
-        type="submit"
-        disabled={!isValid}
-        className={clsx(
-          `w-full cursor-pointer rounded-[8px] bg-linear-to-r from-[#003D9B] to-[#0052CC] py-[12px] text-label-large text-background-default ${!isValid ? "cursor-not-allowed opacity-50" : ""}`,
-        )}
-      >
-        Create Account
-      </button>
+     <Button isValid={isValid} 
+     onClick={handleSubmit(submitForm)} 
+     type="submit"
+     loading={isLoading}
+     error={error}
+     >Create Account</Button>
     </form>
   );
 }
