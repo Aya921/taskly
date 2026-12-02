@@ -7,6 +7,9 @@ import type { LoginRequestEntity } from "../../domain/entity/login_request_entit
 import type { LoginResponseEntity } from "../../domain/entity/login_response";
 import type { LoginResponseDTO } from "../dto/login_response/login_response_dto";
 import  { toLoginResponse } from "../../api/mapper/to_login_response";
+import type { UserEntity } from "../../domain/entity/user_entity";
+import { toUserEntity } from "../mapper/to_user_entity";
+import type { UserDTO } from "../dto/login_response/user_dto";
 
 export class AuthDataSourceImp implements IAuthDataSource {
   private readonly authService: AuthService;
@@ -71,6 +74,16 @@ export class AuthDataSourceImp implements IAuthDataSource {
         return { success: false, error: data.error };
       }
       return { success: true, data: toLoginResponse(data as LoginResponseDTO) };
+    } catch (e) {
+      return { success: false, error: e instanceof Error ? e.message : "Unknown error" };
+    }
+  }
+
+  async getUserData(): Promise<ApiResponse<UserEntity>> {
+    try {
+      const response = await this.authService.getUserData();
+      const data = await response.json();
+      return { success: true, data: toUserEntity(data as UserDTO) };
     } catch (e) {
       return { success: false, error: e instanceof Error ? e.message : "Unknown error" };
     }

@@ -7,10 +7,13 @@ import { Button } from "../../../../../shared/components/button";
 import { registerUseCase } from "../../../../../di/auth_di";
 import { useState } from "react";
 import { toast } from "sonner";
+import { RoutesName } from "../../../../../routes/routes_name";
+import { useNavigate } from "react-router";
 
 export function SignupForm() {
   const [error, setError] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -35,7 +38,7 @@ export function SignupForm() {
     const response = await registerUseCase.execute(data);
     setIsLoading(false);
     if (response.success) {
-      // go to login page
+     navigate(RoutesName.login);
 
       console.log("Signup successful");
     } else {

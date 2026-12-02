@@ -1,6 +1,5 @@
 import { toast } from "sonner";
 import { refreshToken } from "../data/fetch_request_wrapper";
-import { useAuth } from "../hooks/use_auth";
 import { getToken } from "../utils/get_token";
 import { shouldRefreshToken } from "../utils/should_refresh_token";
 import { useState, useEffect } from "react";
@@ -9,8 +8,10 @@ import { RoutesName } from "./routes_name";
 
 
 export function ProtectedRoute() {
+
     const location = useLocation();
-    const {loginResponse,logout,syncStorage}=useAuth()
+    
+   
 
     // check if the user is logged in or not
     // get the token
@@ -20,16 +21,18 @@ export function ProtectedRoute() {
 
     const [isChecking,setIsChecking]=useState<boolean>(()=>{
         const token=getToken();
-        return !! token && shouldRefreshToken(token.expires_at)// mean that the token 
+        return !! token && shouldRefreshToken(token.expires_at)// check if the token is exist or expired
 
     })
 
     useEffect(()=>{
+       // if the token exist put need to refresh 
         if(!isChecking) return;
+     
         const refreshTokenHandler=async()=>{
            try{
-            await refreshToken(logout)
-            syncStorage()
+            await refreshToken()
+            
            }
            catch{
             toast.error(
@@ -46,11 +49,11 @@ export function ProtectedRoute() {
 
 
 
-    },[isChecking,syncStorage,logout])
+    },[isChecking])
 
     if (isChecking) return <div>Loading...</div>; 
-    if (!loginResponse) {
+    if (!getToken()) {
         return <Navigate to={RoutesName.login} replace state={{ from: location }} />;
       }
-      return <Outlet />;
+    return <Outlet />;
 }

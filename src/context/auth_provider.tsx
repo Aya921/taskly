@@ -1,32 +1,35 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LoginResponseEntity } from "../features/auth/domain/entity/login_response";
 import { AuthContext } from "./auth_context";
-import { useNavigate } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 import { RoutesName } from "../routes/routes_name";
+import { authEvents } from "../data/auth_event";
+import type { UserEntity } from "../features/auth/domain/entity/user_entity";
 
-function readSession(): LoginResponseEntity | null {
-  const raw =
-    localStorage.getItem("loginResponse") ??
-    sessionStorage.getItem("loginResponse");
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw);
-  } catch {
-    localStorage.removeItem("loginResponse");
-    sessionStorage.removeItem("loginResponse");
-    return null;
-  }
-}
+// function readSession(): LoginResponseEntity | null {
+//   const raw =
+//     localStorage.getItem("loginResponse") ??
+//     sessionStorage.getItem("loginResponse");
+//   if (!raw) return null;
+//   try {
+//     return JSON.parse(raw);
+//   } catch {
+//     localStorage.removeItem("loginResponse");
+//     sessionStorage.removeItem("loginResponse");
+//     return null;
+//   }
+// }
 
-export function AuthProvider({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+
+
+
+export function AuthProvider() {
   const navigate = useNavigate();
+  const [userData, setUserData] = useState<UserEntity | null>(null);
+  const handleSetUserData = useCallback((userData: UserEntity | null) => {
+    setUserData(userData);
+  }, []);
 
-  const [loginResponse, setLoginResponse] =
-    useState<LoginResponseEntity | null>(() => {
-      return readSession();
-    });
 
   const handleSetLoginResponse = useCallback(
     (loginResponse: LoginResponseEntity | null, rememberMe: boolean) => {
@@ -37,31 +40,35 @@ export function AuthProvider({
       const storage = rememberMe ? localStorage : sessionStorage;
       storage.setItem("loginResponse", JSON.stringify(loginResponse));
 
-      setLoginResponse(loginResponse);
+      void navigate(RoutesName.dashboard);
     },
-    [],
+    [navigate],
   );
 
   const logout = useCallback(() => {
     localStorage.removeItem("loginResponse");
     sessionStorage.removeItem("loginResponse");
-    setLoginResponse(null);
+    setUserData(null);
    
     void navigate(RoutesName.login);
   }, [navigate]);
 
-  const syncStorage = useCallback(() => {
-    setLoginResponse(readSession());
-  }, []);
+ 
+
+  useEffect(()=>{
+    authEvents.setSignOutHandler(logout)
+    return ()=>authEvents.setSignOutHandler(null)
+  },[logout])
 
   const value = useMemo(() => {
     return {
-      loginResponse,
       handleSetLoginResponse,
+      userData,
+      handleSetUserData,
       logout,
-      syncStorage,
+    
     };
-  }, [loginResponse, handleSetLoginResponse, logout, syncStorage]);
+  }, [ handleSetLoginResponse, logout, userData, handleSetUserData]);
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={value}><Outlet /></AuthContext.Provider>;
 }

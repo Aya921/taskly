@@ -4,6 +4,7 @@ import type { RegisterRequestEntity } from "../../domain/entity/register_request
 import type { ApiResponse } from "../../../../types/api_response";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
 import type { LoginResponseEntity } from "../../domain/entity/login_response";
+import type { UserEntity } from "../../domain/entity/user_entity";
 export class AuthRepoImp implements IAuthRepo {
   private readonly authDataSource: IAuthDataSource;
   constructor(authDataSource: IAuthDataSource) {
@@ -17,5 +18,8 @@ export class AuthRepoImp implements IAuthRepo {
   }
   refresh(refreshToken: string): Promise<ApiResponse<LoginResponseEntity>> {
     return this.authDataSource.refresh(refreshToken);
+  }
+  getUserData(): Promise<ApiResponse<UserEntity>> {
+    return this.authDataSource.getUserData();
   }
 }

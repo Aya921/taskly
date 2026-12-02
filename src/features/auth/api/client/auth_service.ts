@@ -1,3 +1,4 @@
+import { fetchRequestWrapper } from "../../../../data/fetch_request_wrapper";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
 import type { SignupRequestDTO } from "../dto/signup_request_dto";
 
@@ -43,5 +44,16 @@ export class AuthService {
         body: JSON.stringify({ refresh_token: refreshToken }),
       }
     );
+  }
+
+  async getUserData(){
+    return fetchRequestWrapper(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/user`,{
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+      
+      },
+    })
   }
 }

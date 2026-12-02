@@ -5,23 +5,42 @@ import { RouteErrorPage } from "../shared/components/error_boundary/route_error_
 import { SignupPage } from "../features/auth/presentation/page/signup_page";
 import { LoginPage } from "../features/auth/presentation/page/login_page";
 import { AuthProvider } from "../context/auth_provider";
+import { ProtectedRoute } from "./protected_route";
+import { UserRouter } from "./user_router";
+import { LayoutPage } from "../features/dashboard/presentation/pages/layout_page";
 
 export const router = createBrowserRouter([
   {
-    element: (
-      <AuthProvider>
-        <AuthLayout />
-      </AuthProvider>
-    ),
-    errorElement: <RouteErrorPage />,
+    element: <AuthProvider />,
     children: [
       {
-        path: RoutesName.signup,
-        element: <SignupPage />,
+        element: <AuthLayout />,
+        errorElement: <RouteErrorPage />,
+        children: [
+          {
+            path: RoutesName.signup,
+            element: <SignupPage />,
+          },
+          {
+            path: RoutesName.login,
+            element: <LoginPage />,
+          },
+        ],
       },
+
       {
-        path: RoutesName.login,
-        element: <LoginPage />,
+        element: <ProtectedRoute />,
+        children: [
+          {
+            element: <UserRouter />,
+            children: [
+              {
+                path: RoutesName.dashboard,
+                element: <LayoutPage />,
+              },
+            ],
+          },
+        ],
       },
     ],
   },

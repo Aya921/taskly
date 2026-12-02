@@ -26,7 +26,7 @@ export function LoginForm() {
   });
 
   const submitForm: SubmitHandler<TLoginSchema> = async (data) => {
-    console.log(data);
+    
     setIsLoading(true);
     setError("");
 
