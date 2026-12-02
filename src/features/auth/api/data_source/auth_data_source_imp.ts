@@ -27,6 +27,7 @@ export class AuthDataSourceImp implements IAuthDataSource {
             data.error_description ??
             data.message ??
             "Signup failed",
+          status: response.status,
         };
       }
 
@@ -35,6 +36,7 @@ export class AuthDataSourceImp implements IAuthDataSource {
       return {
         success: false,
         error: e instanceof Error ? e.message : "Unknown error",
+       
       };
     }
   }

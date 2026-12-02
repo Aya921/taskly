@@ -1,9 +1,12 @@
 import {  useState } from "react";
 import type { LoginResponseEntity } from "../features/auth/domain/entity/login_response";
 import { AuthContext } from "./auth_context";
+import { useNavigate } from "react-router";
+import { RoutesName } from "../routes/routes_name";
 
 
 export function AuthProvider({children}:{children:React.ReactNode}){
+    const navigate=useNavigate();
 
     const [loginResponse, setLoginResponse] = useState<LoginResponseEntity | null>(()=>{
         const loginResponse = localStorage.getItem('loginResponse') ?? sessionStorage.getItem('loginResponse');
@@ -35,6 +38,8 @@ export function AuthProvider({children}:{children:React.ReactNode}){
         localStorage.clear();
         sessionStorage.clear();
         setLoginResponse(null);
+        // go to login page
+        void navigate(RoutesName.login);
     }
 
     
