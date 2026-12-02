@@ -3,6 +3,7 @@ import type { LoginResponseEntity } from "../features/auth/domain/entity/login_r
 export type TAuthContext={
     loginResponse:LoginResponseEntity|null,
     handleSetLoginResponse:(loginResponse:LoginResponseEntity|null,rememberMe:boolean)=>void,
+    syncStorage:()=>void,
   
    
     logout:()=>void,

@@ -17,7 +17,7 @@ export function Button({
   loading,
   error,
 }: Readonly<ButtonProps>) {
-  console.log(error, loading);
+ 
   return (
     <>
       <button

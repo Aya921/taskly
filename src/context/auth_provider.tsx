@@ -1,55 +1,67 @@
-import {  useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { LoginResponseEntity } from "../features/auth/domain/entity/login_response";
 import { AuthContext } from "./auth_context";
 import { useNavigate } from "react-router";
 import { RoutesName } from "../routes/routes_name";
 
+function readSession(): LoginResponseEntity | null {
+  const raw =
+    localStorage.getItem("loginResponse") ??
+    sessionStorage.getItem("loginResponse");
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    localStorage.removeItem("loginResponse");
+    sessionStorage.removeItem("loginResponse");
+    return null;
+  }
+}
 
-export function AuthProvider({children}:{children:React.ReactNode}){
-    const navigate=useNavigate();
+export function AuthProvider({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const navigate = useNavigate();
 
-    const [loginResponse, setLoginResponse] = useState<LoginResponseEntity | null>(()=>{
-        const loginResponse = localStorage.getItem('loginResponse') ?? sessionStorage.getItem('loginResponse');
-        if(!loginResponse) return null;
-        try {
-            return JSON.parse(loginResponse);
-          } catch {
-            localStorage.removeItem('loginResponse');
-            sessionStorage.removeItem('loginResponse');
-            return null;
-          }
+  const [loginResponse, setLoginResponse] =
+    useState<LoginResponseEntity | null>(() => {
+      return readSession();
     });
-    
+
+  const handleSetLoginResponse = useCallback(
+    (loginResponse: LoginResponseEntity | null, rememberMe: boolean) => {
+      if (!loginResponse) return;
+      localStorage.removeItem("loginResponse");
+      sessionStorage.removeItem("loginResponse");
+
+      const storage = rememberMe ? localStorage : sessionStorage;
+      storage.setItem("loginResponse", JSON.stringify(loginResponse));
+
+      setLoginResponse(loginResponse);
+    },
+    [],
+  );
+
+  const logout = useCallback(() => {
+    localStorage.removeItem("loginResponse");
+    sessionStorage.removeItem("loginResponse");
+    setLoginResponse(null);
    
+    void navigate(RoutesName.login);
+  }, [navigate]);
 
+  const syncStorage = useCallback(() => {
+    setLoginResponse(readSession());
+  }, []);
 
-    const handleSetLoginResponse=(loginResponse:LoginResponseEntity|null,rememberMe:boolean)=>{
-        if(!loginResponse) return;
-        localStorage.removeItem('loginResponse');
-        sessionStorage.removeItem('loginResponse');
+  const value = useMemo(() => {
+    return {
+      loginResponse,
+      handleSetLoginResponse,
+      logout,
+      syncStorage,
+    };
+  }, [loginResponse, handleSetLoginResponse, logout, syncStorage]);
 
-        const storage = rememberMe ? localStorage : sessionStorage;
-        storage.setItem('loginResponse', JSON.stringify(loginResponse));
-        
-        setLoginResponse(loginResponse);
-    }
-
-    const logout=()=>{
-        localStorage.clear();
-        sessionStorage.clear();
-        setLoginResponse(null);
-        // go to login page
-        void navigate(RoutesName.login);
-    }
-
-    
-    return(
-        <AuthContext.Provider value={{loginResponse, handleSetLoginResponse,logout}}>
-            {children}
-        </AuthContext.Provider>
-    )
-
-
-
-
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

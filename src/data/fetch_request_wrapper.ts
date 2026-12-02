@@ -33,7 +33,7 @@ async function doRefreshToken(
 }
 
 // handle if the more than requests are made at the same time then they should wait for the response
-function refreshToken(
+export function refreshToken(
   onUnauthorized: () => void,
 ): Promise<LoginResponseEntity> {
   if (refreshPromise != null) return refreshPromise;
