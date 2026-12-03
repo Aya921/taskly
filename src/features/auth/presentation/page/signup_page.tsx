@@ -1,7 +1,10 @@
+import { RoutesName } from "../../../../routes/routes_name";
 import { HeaderWithDescription } from "../../../../shared/components/header_with_description";
 import { SignupForm } from "../components/signup/signup_form";
+import { useNavigate } from "react-router";
 
 export function SignupPage() {
+  const navigate = useNavigate();
   return (
     <>
       <HeaderWithDescription
@@ -17,7 +20,7 @@ export function SignupPage() {
 
       <p className="pt-[48px] text-body-medium-2">
         {"Already have account? "}
-        <button className="cursor-pointer text-label-medium">{"Login"}</button>
+        <button onClick={() => void navigate(RoutesName.login)} className="cursor-pointer text-label-medium">{"Login"}</button>
       </p>
     </>
   );
