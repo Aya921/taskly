@@ -8,7 +8,6 @@ import { Outlet } from "react-router";
 export function LayoutPage() {
   const { isMobile } = useResponsive();
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  
 
   return (
     <div
@@ -18,7 +17,10 @@ export function LayoutPage() {
       {isMobile && isMenuOpen && (
         <div className="fixed inset-0 z-50 flex">
           <Sidebar onClose={() => setIsMenuOpen(false)} isMobile={isMobile} />
-          <button  className="flex-1 bg-black/40" onClick={() => setIsMenuOpen(false)} />
+          <button
+            className="flex-1 bg-black/40"
+            onClick={() => setIsMenuOpen(false)}
+          />
         </div>
       )}
 

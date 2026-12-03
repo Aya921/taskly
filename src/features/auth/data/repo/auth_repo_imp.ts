@@ -13,7 +13,9 @@ export class AuthRepoImp implements IAuthRepo {
   register(request: RegisterRequestEntity): Promise<ApiResponse<void>> {
     return this.authDataSource.register(request);
   }
-  login(request: LoginRequestEntity): Promise<ApiResponse<LoginResponseEntity>> {
+  login(
+    request: LoginRequestEntity,
+  ): Promise<ApiResponse<LoginResponseEntity>> {
     return this.authDataSource.login(request);
   }
   refresh(refreshToken: string): Promise<ApiResponse<LoginResponseEntity>> {

@@ -23,7 +23,7 @@ export const SidebarItem = ({
 }: SidebarItemProps) => {
   return (
     <div className={`flex flex-col ${isCollapsed ? "" : "w-[244px]"}`}>
-      <div className="flex h-[40px] items-center rounded-[4px] ">
+      <div className="flex h-[40px] items-center rounded-[4px]">
         <Link
           to={href}
           className="flex h-full min-w-0 flex-1 items-center gap-[12px] p-2"
@@ -36,7 +36,7 @@ export const SidebarItem = ({
           </p>
         </Link>
 
-        {subItems &&!isCollapsed && (
+        {subItems && !isCollapsed && (
           <button
             type="button"
             onClick={onOpenSubItems}

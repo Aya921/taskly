@@ -1,6 +1,6 @@
-export type UserEntity={
-    id: string;
-    email: string;
-    name: string;
-    jobTitle: string;
-}
+export type UserEntity = {
+  id: string;
+  email: string;
+  name: string;
+  jobTitle: string;
+};

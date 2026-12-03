@@ -6,7 +6,7 @@ import { toSignupBody } from "../mapper/to_signup_request";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
 import type { LoginResponseEntity } from "../../domain/entity/login_response";
 import type { LoginResponseDTO } from "../dto/login_response/login_response_dto";
-import  { toLoginResponse } from "../../api/mapper/to_login_response";
+import { toLoginResponse } from "../../api/mapper/to_login_response";
 import type { UserEntity } from "../../domain/entity/user_entity";
 import { toUserEntity } from "../mapper/to_user_entity";
 import type { UserDTO } from "../dto/login_response/user_dto";
@@ -39,15 +39,16 @@ export class AuthDataSourceImp implements IAuthDataSource {
       return {
         success: false,
         error: e instanceof Error ? e.message : "Unknown error",
-       
       };
     }
   }
 
-  async login(request: LoginRequestEntity): Promise<ApiResponse<LoginResponseEntity>> {
+  async login(
+    request: LoginRequestEntity,
+  ): Promise<ApiResponse<LoginResponseEntity>> {
     try {
-      const response = await this.authService.login(request) ;
-      const data = await response.json() ;
+      const response = await this.authService.login(request);
+      const data = await response.json();
       if (!response.ok) {
         return {
           success: false,
@@ -58,7 +59,7 @@ export class AuthDataSourceImp implements IAuthDataSource {
             "Login failed",
         };
       }
-      return { success: true ,data: toLoginResponse(data as LoginResponseDTO)};
+      return { success: true, data: toLoginResponse(data as LoginResponseDTO) };
     } catch (e) {
       return {
         success: false,
@@ -66,7 +67,9 @@ export class AuthDataSourceImp implements IAuthDataSource {
       };
     }
   }
-  async refresh(refreshToken: string): Promise<ApiResponse<LoginResponseEntity>> {
+  async refresh(
+    refreshToken: string,
+  ): Promise<ApiResponse<LoginResponseEntity>> {
     try {
       const response = await this.authService.refresh(refreshToken);
       const data = await response.json();
@@ -75,7 +78,10 @@ export class AuthDataSourceImp implements IAuthDataSource {
       }
       return { success: true, data: toLoginResponse(data as LoginResponseDTO) };
     } catch (e) {
-      return { success: false, error: e instanceof Error ? e.message : "Unknown error" };
+      return {
+        success: false,
+        error: e instanceof Error ? e.message : "Unknown error",
+      };
     }
   }
 
@@ -85,7 +91,10 @@ export class AuthDataSourceImp implements IAuthDataSource {
       const data = await response.json();
       return { success: true, data: toUserEntity(data as UserDTO) };
     } catch (e) {
-      return { success: false, error: e instanceof Error ? e.message : "Unknown error" };
+      return {
+        success: false,
+        error: e instanceof Error ? e.message : "Unknown error",
+      };
     }
   }
 }

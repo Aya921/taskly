@@ -6,14 +6,12 @@ import { authEvents } from "./auth_event";
 
 let refreshPromise: Promise<LoginResponseEntity> | null = null;
 
-async function doRefreshToken(
-  
-): Promise<LoginResponseEntity> {
-  console.log("came here")
+async function doRefreshToken(): Promise<LoginResponseEntity> {
+  console.log("came here");
   const token = getToken();
   if (!token) {
-    console.log("came here")
-   authEvents.signout()
+    console.log("came here");
+    authEvents.signout();
     throw new Error("Unauthorized");
   }
 
@@ -23,7 +21,7 @@ async function doRefreshToken(
   // the error can be from network so it should not logout user
   if (!refreshResponse.success) {
     if (refreshResponse.status == 401 || refreshResponse.status == 400)
-      authEvents.signout()
+      authEvents.signout();
     throw new Error(refreshResponse.error);
   }
 
@@ -36,28 +34,22 @@ async function doRefreshToken(
 }
 
 // handle if the more than requests are made at the same time then they should wait for the response
-export function refreshToken(
- 
-): Promise<LoginResponseEntity> {
+export function refreshToken(): Promise<LoginResponseEntity> {
   if (refreshPromise != null) return refreshPromise;
-  refreshPromise = doRefreshToken().finally(
-    () => (refreshPromise = null),
-  );
+  refreshPromise = doRefreshToken().finally(() => (refreshPromise = null));
   return refreshPromise;
 }
 
 export async function fetchRequestWrapper(
   url: string,
   options: RequestInit,
-
 ): Promise<Response> {
   // check if the token is expired or not
 
   let token = getToken();
 
   if (!token) {
-     
-    authEvents.signout()
+    authEvents.signout();
     throw new Error("Unauthorized"); // handle it with try and catch
   }
 

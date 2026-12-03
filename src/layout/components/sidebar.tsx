@@ -13,7 +13,6 @@ import DetailsIcon from "../../assets/images/details.svg?react";
 import StatisticsIcon from "../../assets/images/statistics.svg?react";
 import FolderIcon from "../../assets/images/folder.svg?react";
 
-
 type SidebarProps = {
   onClose?: () => void;
   isMobile: boolean;
@@ -63,7 +62,6 @@ export function Sidebar({ onClose, isMobile }: SidebarProps) {
                 { title: "Details", href: `/`, icon: <DetailsIcon /> },
               ]}
             />
-           
           </div>
         </div>
 

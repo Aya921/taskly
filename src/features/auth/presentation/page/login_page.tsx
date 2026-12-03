@@ -18,9 +18,9 @@ export function LoginPage() {
 
       <p className="pt-[48px] text-body-medium-2">
         {"Don't have an account? "}
-        <button 
-        className="cursor-pointer text-label-medium"
-        onClick={() => navigate(RoutesName.signup)}
+        <button
+          className="cursor-pointer text-label-medium"
+          onClick={() => navigate(RoutesName.signup)}
         >
           {"Sign Up"}
         </button>

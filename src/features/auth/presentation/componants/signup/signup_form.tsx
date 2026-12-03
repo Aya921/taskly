@@ -38,7 +38,7 @@ export function SignupForm() {
     const response = await registerUseCase.execute(data);
     setIsLoading(false);
     if (response.success) {
-     navigate(RoutesName.login);
+      navigate(RoutesName.login);
 
       console.log("Signup successful");
     } else {

@@ -1,4 +1,4 @@
 export interface WeakPasswordDTO {
-    message?: string;
-    reasons?: string[];
-  }
+  message?: string;
+  reasons?: string[];
+}

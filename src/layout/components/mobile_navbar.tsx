@@ -10,17 +10,28 @@ import { RoutesName } from "../../routes/routes_name";
 export function MobileNavbar() {
   const { projectId } = useParams();
 
-
   const projectLink = (page: string) =>
     projectId ? `/projects/${projectId}/${page}` : RoutesName.projects;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 flex h-[80px] items-center justify-between border-t border-palette-003 bg-palette-003 px-[28px]">
+    <nav className="fixed right-0 bottom-0 left-0 z-40 flex h-[80px] items-center justify-between border-t border-palette-003 bg-palette-003 px-[28px]">
       <MobileNavbarItem Icon={EpicsIcon} label="Epics" href={projectLink("")} />
       <MobileNavbarItem Icon={TaskIcon} label="Tasks" href={projectLink("")} />
-      <MobileNavbarItem Icon={ProjectIcon} label="Projects" href={projectLink("")} />
-      <MobileNavbarItem Icon={MemberIcon} label="Members" href={projectLink("")} />
-      <MobileNavbarItem Icon={DetailsIcon} label="Details" href={projectLink("")} />
+      <MobileNavbarItem
+        Icon={ProjectIcon}
+        label="Projects"
+        href={projectLink("")}
+      />
+      <MobileNavbarItem
+        Icon={MemberIcon}
+        label="Members"
+        href={projectLink("")}
+      />
+      <MobileNavbarItem
+        Icon={DetailsIcon}
+        label="Details"
+        href={projectLink("")}
+      />
     </nav>
   );
 }

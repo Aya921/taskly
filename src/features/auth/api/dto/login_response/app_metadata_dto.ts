@@ -1,4 +1,4 @@
 export interface AppMetadataDTO {
-    provider: string;
-    providers: string[];
-  }
+  provider: string;
+  providers: string[];
+}

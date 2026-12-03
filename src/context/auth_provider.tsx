@@ -20,16 +20,12 @@ import type { UserEntity } from "../features/auth/domain/entity/user_entity";
 //   }
 // }
 
-
-
-
 export function AuthProvider() {
   const navigate = useNavigate();
   const [userData, setUserData] = useState<UserEntity | null>(null);
   const handleSetUserData = useCallback((userData: UserEntity | null) => {
     setUserData(userData);
   }, []);
-
 
   const handleSetLoginResponse = useCallback(
     (loginResponse: LoginResponseEntity | null, rememberMe: boolean) => {
@@ -49,16 +45,14 @@ export function AuthProvider() {
     localStorage.removeItem("loginResponse");
     sessionStorage.removeItem("loginResponse");
     setUserData(null);
-   
+
     void navigate(RoutesName.login);
   }, [navigate]);
 
- 
-
-  useEffect(()=>{
-    authEvents.setSignOutHandler(logout)
-    return ()=>authEvents.setSignOutHandler(null)
-  },[logout])
+  useEffect(() => {
+    authEvents.setSignOutHandler(logout);
+    return () => authEvents.setSignOutHandler(null);
+  }, [logout]);
 
   const value = useMemo(() => {
     return {
@@ -66,9 +60,12 @@ export function AuthProvider() {
       userData,
       handleSetUserData,
       logout,
-    
     };
-  }, [ handleSetLoginResponse, logout, userData, handleSetUserData]);
+  }, [handleSetLoginResponse, logout, userData, handleSetUserData]);
 
-  return <AuthContext.Provider value={value}><Outlet /></AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      <Outlet />
+    </AuthContext.Provider>
+  );
 }

@@ -9,7 +9,6 @@ export type TAuthContext = {
     rememberMe: boolean,
   ) => void;
 
-
   logout: () => void;
 };
 

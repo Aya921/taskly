@@ -11,33 +11,31 @@ export function UserRouter() {
   //try to get his data from the database
   // if that data is not found then redirect to login again
   // if found go to dashboard
-  const [isLoading,setIsLoading]=useState<boolean>(true);
-  const {handleSetUserData,userData}=useAuth();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const { handleSetUserData, userData } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
-    
     const getUserData = async () => {
       try {
         const response = await getUserDataUseCase.execute();
         if (response.success) {
-          
-          handleSetUserData(response.data??null);
+          handleSetUserData(response.data ?? null);
         } else {
           toast.error("Couldn't get user data. Please try again.");
-          
         }
-      } catch  {
+      } catch {
         toast.error("Couldn't get user data. Please try again.");
-       
-      }
-      finally{
+      } finally {
         setIsLoading(false);
       }
     };
     void getUserData();
   }, [handleSetUserData, navigate]);
-  if(isLoading) return <LoadingState />;
-  if(!userData) return <Navigate to={RoutesName.login} replace state={{ from: location }} />;
+  if (isLoading) return <LoadingState />;
+  if (!userData)
+    return (
+      <Navigate to={RoutesName.login} replace state={{ from: location }} />
+    );
   return <Outlet />;
 }

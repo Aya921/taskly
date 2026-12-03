@@ -12,7 +12,9 @@ export class LoginUseCase implements UseCase<
   constructor(authRepo: IAuthRepo) {
     this.authRepo = authRepo;
   }
-  async execute(request: LoginRequestEntity): Promise<ApiResponse<LoginResponseEntity>> {
+  async execute(
+    request: LoginRequestEntity,
+  ): Promise<ApiResponse<LoginResponseEntity>> {
     return this.authRepo.login(request);
   }
 }

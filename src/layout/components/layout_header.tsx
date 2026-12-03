@@ -14,10 +14,8 @@ export const LayoutHeader = ({ onMenuClick }: LayoutHeaderProps) => {
 
   return (
     <header
-      className={`flex items-center border-b border-palette-010 px-[24px] py-[12px] h-[80px]  ${
-        isMobile
-          ? "justify-between "
-          : "justify-end  bg-background-default"
+      className={`flex h-[80px] items-center border-b border-palette-010 px-[24px] py-[12px] ${
+        isMobile ? "justify-between" : "justify-end bg-background-default"
       }`}
     >
       {isMobile && (
@@ -25,7 +23,9 @@ export const LayoutHeader = ({ onMenuClick }: LayoutHeaderProps) => {
           <button type="button" onClick={onMenuClick} aria-label="Open menu">
             <MenuIcon />
           </button>
-          <p className="text-heading-h3 uppercase text-primary-default">taskly</p>
+          <p className="text-heading-h3 text-primary-default uppercase">
+            taskly
+          </p>
         </div>
       )}
 
