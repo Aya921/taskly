@@ -17,7 +17,7 @@ type SidebarProps = {
   onClose?: () => void;
   isMobile: boolean;
 };
-export function Sidebar({ onClose, isMobile }: SidebarProps) {
+export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
   const [openSubItems, setOpenSubItems] = useState(false);
 

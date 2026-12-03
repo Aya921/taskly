@@ -1,5 +1,5 @@
 import { HeaderWithDescription } from "../../../../shared/components/header_with_description";
-import { SignupForm } from "../componants/signup/signup_form";
+import { SignupForm } from "../components/signup/signup_form";
 
 export function SignupPage() {
   return (

@@ -1,5 +1,5 @@
 import { HeaderWithDescription } from "../../../../shared/components/header_with_description";
-import { LoginForm } from "../componants/login/login_form";
+import { LoginForm } from "../components/login/login_form";
 import { useNavigate } from "react-router";
 import { RoutesName } from "../../../../routes/routes_name";
 
