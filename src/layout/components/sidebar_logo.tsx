@@ -1,5 +1,5 @@
-import LogoIcon from "../../../../assets/images/logoIcon.svg?react";
-import CloseIcon from "../../../../assets/images/close.svg?react";
+import LogoIcon from "../../assets/images/logoIcon.svg?react";
+import CloseIcon from "../../assets/images/close.svg?react";
 
 type SidebarLogoProps = {
   isCollapsed: boolean;

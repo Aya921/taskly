@@ -1,6 +1,6 @@
 export const RoutesName = {
   home: "/",
-  signup: "/auth/signup",
-  login: "/auth/login",
-  dashboard: "/dashboard",
+  signup: "/signup",
+  login: "/login",
+  projects: "/projects",
 };

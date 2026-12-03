@@ -40,7 +40,7 @@ export function AuthProvider() {
       const storage = rememberMe ? localStorage : sessionStorage;
       storage.setItem("loginResponse", JSON.stringify(loginResponse));
 
-      void navigate(RoutesName.dashboard);
+      void navigate(RoutesName.projects);
     },
     [navigate],
   );

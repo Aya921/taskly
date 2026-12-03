@@ -1,8 +1,8 @@
-import MenuIcon from "../../../../assets/images/menu.svg?react";
+import MenuIcon from "../../assets/images/menu.svg?react";
 
-import { useAuth } from "../../../../hooks/use_auth";
-import { useResponsive } from "../../../../hooks/use_responsive";
-import { getInitialLetter } from "../../../../utils/get_initial_letter";
+import { useAuth } from "../../hooks/use_auth";
+import { useResponsive } from "../../hooks/use_responsive";
+import { getInitialLetter } from "../../utils/get_initial_letter";
 
 type LayoutHeaderProps = {
   onMenuClick?: () => void;
