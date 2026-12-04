@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import { cn } from "../utils/cn";
 
 type ButtonProps = {
   isValid: boolean;
@@ -7,6 +7,7 @@ type ButtonProps = {
   type: "submit" | "button" | "reset";
   loading?: boolean;
   error?: string;
+  className?: string;
 };
 
 export function Button({
@@ -16,6 +17,7 @@ export function Button({
   type,
   loading,
   error,
+  className,
 }: Readonly<ButtonProps>) {
   return (
     <>
@@ -23,8 +25,9 @@ export function Button({
         type={type}
         disabled={!isValid || loading}
         onClick={onClick}
-        className={clsx(
-          `} h-[48px] w-full cursor-pointer rounded-[8px] bg-linear-to-r from-[#003D9B] to-[#0052CC] text-label-large text-background-default disabled:cursor-not-allowed disabled:opacity-50`,
+        className={cn(
+          "h-[48px] w-full cursor-pointer rounded-[8px] bg-linear-to-r from-[#003D9B] to-[#0052CC] text-label-large text-background-default disabled:cursor-not-allowed disabled:opacity-50",
+          className,
         )}
       >
         {loading ? (

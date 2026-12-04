@@ -40,7 +40,7 @@ export function SignupForm() {
     if (response.success) {
       void navigate(RoutesName.login);
 
-      console.log("Signup successful");
+    
     } else {
       toast.error(
         response.error ??
@@ -51,7 +51,7 @@ export function SignupForm() {
 
   return (
     <form
-      className="flex w-full flex-col gap-[24px]"
+      className="flex w-full flex-col gap-4 md:gap-5 lg:gap-[24px]"
       onSubmit={handleSubmit(submitForm)}
     >
       <InputField
@@ -60,18 +60,21 @@ export function SignupForm() {
         hint="3-50 characters, letters only."
         register={register("name")}
         error={errors.name?.message}
+        inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
       />
       <InputField
         label="Email"
         placeholder="yourname@company.com"
         register={register("email")}
         error={errors.email?.message}
+        inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
       />
       <InputField
         label="JOB TITLE (OPTIONAL)"
         placeholder="e.g. Project Manager"
         register={register("jobTitle")}
         error={errors.jobTitle?.message}
+        inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <InputField
@@ -80,6 +83,7 @@ export function SignupForm() {
           type="password"
           register={register("password")}
           error={errors.password?.message}
+          inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
         />
         <InputField
           label="Confirm Password"
@@ -88,10 +92,14 @@ export function SignupForm() {
           register={register("confirmPassword")}
           isConfirmPassword={true}
           error={errors.confirmPassword?.message}
+          inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
         />
       </div>
 
-      <PasswordCheck control={control} />
+      <PasswordCheck
+        control={control}
+        className="gap-1.5 p-3 lg:gap-[8px] lg:p-[16px]"
+      />
 
       <Button
         isValid={isValid}
@@ -99,6 +107,7 @@ export function SignupForm() {
         type="submit"
         loading={isLoading}
         error={error}
+        className="h-10 lg:h-[48px]"
       >
         Create Account
       </Button>

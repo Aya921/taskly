@@ -15,7 +15,7 @@ export const SidebarButton = ({
   return (
     <button
       onClick={onClick}
-      className="rounded[4px] flex items-center gap-[12px] p-[10px]"
+      className="rounded[4px] flex items-center gap-[12px] p-[10px] cursor-pointer"
     >
       {icon}
       <p

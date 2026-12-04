@@ -1,6 +1,6 @@
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { useState } from "react";
-import clsx from "clsx";
+import { cn } from "../utils/cn";
 
 type InputFieldProps = {
   label: string;
@@ -10,6 +10,8 @@ type InputFieldProps = {
   type?: "text" | "email" | "password";
   isConfirmPassword?: boolean;
   error?: string;
+  className?: string;
+  inputClassName?: string;
 };
 
 export function InputField({
@@ -20,12 +22,14 @@ export function InputField({
   type = "text",
   isConfirmPassword = false,
   error,
+  className,
+  inputClassName,
 }: Readonly<InputFieldProps>) {
   const [showPassword, setShowPassword] = useState(false);
   const inputType = showPassword ? "text" : type;
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-[6px]">
+    <div className={cn("flex w-full min-w-0 flex-col gap-[6px]", className)}>
       <label htmlFor={label} className="text-caption text-palette-012">
         {label}
       </label>
@@ -34,9 +38,10 @@ export function InputField({
           type={inputType}
           id={label}
           placeholder={placeholder}
-          className={clsx(
+          className={cn(
             "w-full rounded-lg border bg-palette-002 px-[16px] py-[14px] text-body-large text-palette-007 outline-none",
             error ? "border-status-error" : "border-transparent",
+            inputClassName,
           )}
           {...register}
         />
