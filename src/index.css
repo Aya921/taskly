@@ -1,9 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined")
+layer(base);
 @import "tailwindcss";
 
-
-
- @theme static {
+@theme static {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-roboto: "Roboto", ui-sans-serif, system-ui, sans-serif;
 
@@ -196,6 +196,8 @@
   --text-micro-6--line-height: normal;
   --text-micro-6--letter-spacing: 0px;
   --text-micro-6--font-weight: 400;
+
+  --shadow-card: 0px 24px 48px 0px rgba(4, 27, 60, 0.06);
 }
 
 @layer base {
@@ -203,5 +205,35 @@
     font-family: var(--font-sans);
     background-color: var(--color-background-default);
     color: var(--color-text-primary);
+  }
+}
+
+@keyframes bounce-dots {
+  0%,
+  60%,
+  100% {
+    transform: translate(0);
+  }
+  30% {
+    transform: translateY(-6px);
+  }
+}
+.loading-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-palette-061);
+  animation: bounce-dots 0.8s infinite ease-in-out;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.loading-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-dot {
+    animation: none;
   }
 }
