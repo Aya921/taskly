@@ -17,9 +17,8 @@ export function getToken(): LoginResponseEntity | null {
     }
   } catch {
     // the parsing operation failed, so we remove the item from the storage
-    sessionStorage.removeItem(KEY);
-    localStorage.removeItem(KEY);
-    return null;
   }
+  sessionStorage.removeItem(KEY);
+  localStorage.removeItem(KEY);
   return null;
 }
