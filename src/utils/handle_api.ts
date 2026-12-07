@@ -56,6 +56,7 @@ export async function executeRequest<T>({
       return failure("Unexpected response format", response.status);
     }
   } catch (e) {
+    
     return failure(e instanceof Error ? e.message : "Unknown error");
   }
 }

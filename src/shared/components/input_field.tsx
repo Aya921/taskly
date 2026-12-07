@@ -4,6 +4,7 @@ import { cn } from "../utils/cn";
 
 type InputFieldProps = {
   label: string;
+  labelClassName?: string;
   placeholder: string;
   hint?: string;
   register?: UseFormRegisterReturn<string>;
@@ -13,11 +14,14 @@ type InputFieldProps = {
   className?: string;
   inputClassName?: string;
   autoComplete?: string;
+  required?: boolean;
+  optional?: boolean;
 };
 
 export function InputField({
   label,
   placeholder,
+  labelClassName,
   hint,
   register,
   type = "text",
@@ -26,6 +30,7 @@ export function InputField({
   className,
   inputClassName,
   autoComplete,
+  required = false,
 }: Readonly<InputFieldProps>) {
   const [showPassword, setShowPassword] = useState(false);
   const inputType = showPassword ? "text" : type;
@@ -33,13 +38,22 @@ export function InputField({
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-[6px]", className)}>
-      <label htmlFor={label} className="text-caption text-palette-012">
+      <label
+        htmlFor={label}
+        className={`${labelClassName} text-caption text-palette-012`}
+      >
         {label}
+        {required && (
+          <span aria-hidden="true" className="ml-1 text-red-700">
+            *
+          </span>
+        )}
       </label>
+
       <div className="relative">
         <input
           type={inputType}
-          
+
           id={inputId}
           placeholder={placeholder}
           autoComplete={autoComplete || "off"}
