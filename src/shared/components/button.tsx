@@ -20,13 +20,15 @@ export function Button({
   className,
 }: Readonly<ButtonProps>) {
   return (
+    // bg-linear-to-r from-[#003D9B] to-[#0052CC]
+    //text-label-large
     <>
       <button
         type={type}
         disabled={!isValid || loading}
         onClick={onClick}
         className={cn(
-          "h-[48px] w-full cursor-pointer rounded-[8px] bg-linear-to-r from-[#003D9B] to-[#0052CC] text-label-large text-background-default disabled:cursor-not-allowed disabled:opacity-50",
+          "h-[48px] cursor-pointer rounded-[8px]   text-background-default disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
       >

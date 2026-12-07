@@ -22,7 +22,7 @@ export const SidebarItem = ({
   onOpenSubItems,
 }: SidebarItemProps) => {
   return (
-    <div className={`flex flex-col ${isCollapsed ? "" : "w-[244px]"}`}>
+    <div className="flex w-full flex-col">
       <div className="flex h-[40px] items-center rounded-[4px]">
         <Link
           to={href}

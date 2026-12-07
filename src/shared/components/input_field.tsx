@@ -39,6 +39,7 @@ export function InputField({
       <div className="relative">
         <input
           type={inputType}
+          
           id={inputId}
           placeholder={placeholder}
           autoComplete={autoComplete || "off"}

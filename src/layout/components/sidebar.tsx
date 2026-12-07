@@ -12,6 +12,7 @@ import MemberIcon from "../../assets/images/member.svg?react";
 import DetailsIcon from "../../assets/images/details.svg?react";
 import StatisticsIcon from "../../assets/images/statistics.svg?react";
 import FolderIcon from "../../assets/images/folder.svg?react";
+import { RoutesName } from "../../routes/routes_name";
 
 type SidebarProps = {
   onClose?: () => void;
@@ -23,7 +24,11 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
 
   const { logout } = useAuth();
   return (
-    <aside className="flex flex-col justify-between bg-palette-003 p-[16px]">
+    <aside
+      className={`flex shrink-0 flex-col justify-between bg-palette-003 p-[16px] ${
+        isCollapsed ? "w-[80px]" : "w-[256px]"
+      }`}
+    >
       <SidebarLogo
         isCollapsed={isCollapsed}
         onClose={onClose}
@@ -36,7 +41,7 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
             isCollapsed={isCollapsed}
             icon={<FileIcon className="h-[16px] w-[20px]" />}
             title="Projects"
-            href="/projects"
+            href={RoutesName.projects}
           />
           <SidebarItem
             isCollapsed={isCollapsed}
