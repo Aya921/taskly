@@ -8,14 +8,14 @@ import { loginSchema, type TLoginSchema } from "../../types/login_schema";
 import { loginUseCase } from "../../../../../di/auth_di";
 import { useAuth } from "../../../../../hooks/use_auth";
 export function LoginForm() {
-  const [error, setError] = useState<string>("");
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  
+  
   const [rememberMe, setRememberMe] = useState<boolean>(false);
   const { handleSetLoginResponse } = useAuth();
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid },
+    formState: { errors, isValid ,isSubmitting},
   } = useForm<TLoginSchema>({
     resolver: zodResolver(loginSchema),
     mode: "onChange",
@@ -26,11 +26,11 @@ export function LoginForm() {
   });
 
   const submitForm: SubmitHandler<TLoginSchema> = async (data) => {
-    setIsLoading(true);
-    setError("");
+    
+  
 
     const response = await loginUseCase.execute(data);
-    setIsLoading(false);
+   
     if (response.success) {
       handleSetLoginResponse(response.data ?? null, rememberMe);
     } else {
@@ -51,6 +51,7 @@ export function LoginForm() {
         placeholder="yourname@company.com"
         register={register("email")}
         error={errors.email?.message}
+        autoComplete="email"
       />
       <InputField
         label="Password"
@@ -58,6 +59,7 @@ export function LoginForm() {
         type="password"
         register={register("password")}
         error={errors.password?.message}
+        autoComplete="current-password"
       />
 
       <div className="flex items-center justify-between">
@@ -65,6 +67,7 @@ export function LoginForm() {
         <div className="flex items-center gap-[8px]">
           <input
             type="checkbox"
+            id="rememberMe"
             checked={rememberMe}
             onChange={() => setRememberMe(!rememberMe)}
             className="h-[16px] w-[16px]"
@@ -83,10 +86,10 @@ export function LoginForm() {
 
       <Button
         isValid={isValid}
-        onClick={handleSubmit(submitForm)}
+
         type="submit"
-        loading={isLoading}
-        error={error}
+        loading={isSubmitting}
+      
       >
         Login
       </Button>

@@ -11,7 +11,6 @@ import { RoutesName } from "../../../../../routes/routes_name";
 import { useNavigate } from "react-router";
 
 export function SignupForm() {
-  const [error, setError] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const navigate = useNavigate();
   const {
@@ -33,7 +32,7 @@ export function SignupForm() {
 
   const submitForm: SubmitHandler<TSignupSchema> = async (data) => {
     setIsLoading(true);
-    setError("");
+   
 
     const response = await registerUseCase.execute(data);
     setIsLoading(false);
@@ -61,6 +60,7 @@ export function SignupForm() {
         register={register("name")}
         error={errors.name?.message}
         inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
+        autoComplete="name"
       />
       <InputField
         label="Email"
@@ -68,6 +68,7 @@ export function SignupForm() {
         register={register("email")}
         error={errors.email?.message}
         inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
+        autoComplete="email"
       />
       <InputField
         label="JOB TITLE (OPTIONAL)"
@@ -75,6 +76,7 @@ export function SignupForm() {
         register={register("jobTitle")}
         error={errors.jobTitle?.message}
         inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
+        autoComplete="job-title"
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <InputField
@@ -84,6 +86,7 @@ export function SignupForm() {
           register={register("password")}
           error={errors.password?.message}
           inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
+          autoComplete="new-password"
         />
         <InputField
           label="Confirm Password"
@@ -93,6 +96,7 @@ export function SignupForm() {
           isConfirmPassword={true}
           error={errors.confirmPassword?.message}
           inputClassName="py-2.5 text-sm lg:py-[14px] lg:text-body-large"
+          autoComplete="new-password"
         />
       </div>
 
@@ -103,10 +107,8 @@ export function SignupForm() {
 
       <Button
         isValid={isValid}
-        onClick={handleSubmit(submitForm)}
         type="submit"
         loading={isLoading}
-        error={error}
         className="h-10 lg:h-[48px]"
       >
         Create Account

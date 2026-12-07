@@ -1,5 +1,5 @@
 import type { UseFormRegisterReturn } from "react-hook-form";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { cn } from "../utils/cn";
 
 type InputFieldProps = {
@@ -12,6 +12,7 @@ type InputFieldProps = {
   error?: string;
   className?: string;
   inputClassName?: string;
+  autoComplete?: string;
 };
 
 export function InputField({
@@ -24,9 +25,11 @@ export function InputField({
   error,
   className,
   inputClassName,
+  autoComplete,
 }: Readonly<InputFieldProps>) {
   const [showPassword, setShowPassword] = useState(false);
   const inputType = showPassword ? "text" : type;
+  const inputId = useId();
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-[6px]", className)}>
@@ -36,8 +39,9 @@ export function InputField({
       <div className="relative">
         <input
           type={inputType}
-          id={label}
+          id={inputId}
           placeholder={placeholder}
+          autoComplete={autoComplete || "off"}
           className={cn(
             "w-full rounded-lg border bg-palette-002 px-[16px] py-[14px] text-body-large text-palette-007 outline-none",
             error ? "border-status-error" : "border-transparent",
@@ -48,6 +52,8 @@ export function InputField({
         {type == "password" && !isConfirmPassword && (
           <button
             type="button"
+            aria-label={"show password"}
+            aria-pressed={showPassword}
             onClick={() => setShowPassword((prev) => !prev)}
             className="material-symbols-outlined absolute right-[12px] h-[15px] w-[22px] py-[16px] text-palette-007"
           >

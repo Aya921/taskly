@@ -2,7 +2,7 @@ import { cn } from "../utils/cn";
 
 type ButtonProps = {
   isValid: boolean;
-  onClick: () => void;
+  onClick?: () => void;
   children: React.ReactNode;
   type: "submit" | "button" | "reset";
   loading?: boolean;
