@@ -1,6 +1,6 @@
 export function ProjectPageHeader() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="hidden flex-col gap-4 md:flex">
       <div className="flex text-label-medium-2 uppercase">
         <p className="mr-2">Projects</p>
         <span className="px-[6px]">{">"}</span>

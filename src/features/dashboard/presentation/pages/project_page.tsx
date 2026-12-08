@@ -4,10 +4,10 @@ import { ProjectProTip } from "../components/project/project_pro_tip";
 
 export function ProjectPage() {
   return (
-    <div className="flex flex-col gap-11">
+    <div className="flex flex-col px-6 md:gap-11 md:px-0">
       <ProjectPageHeader />
 
-      <div className="mx-auto flex w-full max-w-[672px] flex-col bg-background-default rounded-lg border border-[1px] border-palette-021 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+      <div className="mx-auto flex w-full max-w-[512px] flex-col pt-8 md:max-w-[672px] md:rounded-lg md:border md:border-palette-021 md:bg-background-default md:pt-0 md:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
         <AddProjectForm />
         <ProjectProTip />
       </div>

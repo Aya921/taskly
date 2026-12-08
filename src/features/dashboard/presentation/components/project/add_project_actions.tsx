@@ -3,25 +3,27 @@ import { Button } from "../../../../../shared/components/button";
 type AddProjectActionsProps = {
   isValid: boolean;
   isSubmitting: boolean;
-}
+};
 
-
-export function AddProjectActions({ isValid, isSubmitting }: AddProjectActionsProps) {
-  
+export function AddProjectActions({
+  isValid,
+  isSubmitting,
+}: AddProjectActionsProps) {
   return (
-    <div className="flex justify-between pt-4 text-label-medium">
-      <Button 
-      
-      isValid={true} type="button" className="px-6 py-3 text-palette-012">
+    <div className="flex flex-col gap-4 pt-4 md:flex-row md:items-center md:justify-between md:gap-0">
+      <Button
+        isValid={true}
+        type="button"
+        className="order-2 w-full px-6 py-3 text-label-large text-primary-default md:order-1 md:w-auto md:text-label-medium md:text-palette-012"
+      >
         Back
       </Button>
-      <div className="flex-1"></div>
+      <div className="hidden flex-1 md:block"></div>
       <Button
         isValid={isValid}
         loading={isSubmitting}
         type="submit"
-        className="bg-linear-to-r from-[#003D9B] to-[#0052CC] px-8 py-3"
-        
+        className="order-1 w-full bg-linear-to-r from-[#003D9B] to-[#0052CC] px-6 py-4 text-label-large shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.1),0px_4px_6px_-4px_rgba(0,0,0,0.1)] md:order-2 md:w-auto md:px-8 md:py-3 md:shadow-none"
       >
         Create Project
       </Button>

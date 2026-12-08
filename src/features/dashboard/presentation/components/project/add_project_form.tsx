@@ -16,8 +16,8 @@ export function AddProjectForm() {
     register,
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
-    reset, 
-    control
+    reset,
+    control,
   } = useForm<TInitializeNewProjectSchema>({
     resolver: zodResolver(initializeNewProjectSchema),
     defaultValues: {
@@ -26,8 +26,6 @@ export function AddProjectForm() {
     },
     mode: "onChange",
   });
-
-
 
   const onSubmit: SubmitHandler<TInitializeNewProjectSchema> = async (data) => {
     const response = await createProjectUseCase.execute({
@@ -38,7 +36,6 @@ export function AddProjectForm() {
     if (response.success) {
       toast.success("Project created successfully");
       reset();
-      
     } else {
       toast.error(
         response.error ??
@@ -47,13 +44,12 @@ export function AddProjectForm() {
     }
   };
 
-
   return (
-    <div className="flex flex-col gap-8 px-8 pt-8 pb-12">
+    <div className="flex flex-col gap-0 px-0 pb-0 md:gap-8 md:px-8 md:pt-8 md:pb-12">
       <AddProjectIntro />
 
       <form
-        className="flex w-full flex-col gap-8"
+        className="flex w-full flex-col gap-6 md:gap-8"
         onSubmit={handleSubmit(onSubmit)}
       >
         <InputField
