@@ -26,7 +26,11 @@ export function LayoutPage() {
 
       <div className="flex flex-grow flex-col">
         <LayoutHeader onMenuClick={() => setIsMenuOpen((prev) => !prev)} />
-        <main className={`flex-1 overflow-y-auto bg-white ${isMobile ? "pb-6" : "px-[32px] py-[24px]"}`}>
+        <main
+          className={`flex-1 overflow-y-auto bg-white ${
+            isMobile ? "p-6" : "px-[32px] py-[24px]"
+          }`}
+        >
           <Outlet />
         </main>
       </div>

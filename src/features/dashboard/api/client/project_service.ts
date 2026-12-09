@@ -11,4 +11,15 @@ export class ProjectService {
       },
     );
   }
+
+  async getProjects() {
+    console.log("came here")
+    return fetchRequestWrapper(
+      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/get_projects`,
+      {
+        method: "GET",
+        //body: JSON.stringify({}),
+      },
+    );
+  }
 }

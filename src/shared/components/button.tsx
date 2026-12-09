@@ -28,7 +28,7 @@ export function Button({
         disabled={!isValid || loading}
         onClick={onClick}
         className={cn(
-          "h-[48px] cursor-pointer rounded-[8px]   text-background-default disabled:cursor-not-allowed disabled:opacity-50",
+          "h-[48px] cursor-pointer rounded-[8px] flex items-center justify-center  text-background-default disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
       >

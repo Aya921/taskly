@@ -8,6 +8,7 @@ import { AuthProvider } from "../context/auth_provider";
 import { ProtectedRoute } from "./protected_route";
 import { UserRouter } from "./user_router";
 import { LayoutPage } from "../layout/pages/layout_page";
+import { AddProjectPage } from "../features/dashboard/presentation/pages/add_project_page";
 import { ProjectPage } from "../features/dashboard/presentation/pages/project_page";
 
 export const router = createBrowserRouter([
@@ -45,6 +46,10 @@ export const router = createBrowserRouter([
                   {
                     path: RoutesName.projects,
                     element: <ProjectPage />,
+                  },
+                  {
+                    path: `${RoutesName.projects}/${RoutesName.addProject}`,
+                    element: <AddProjectPage />,
                   },
                 ],
               },

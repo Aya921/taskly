@@ -41,7 +41,7 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
             isCollapsed={isCollapsed}
             icon={<FileIcon className="h-[16px] w-[20px]" />}
             title="Projects"
-            href={RoutesName.projects}
+            href={RoutesName.addProject}
           />
           <SidebarItem
             isCollapsed={isCollapsed}

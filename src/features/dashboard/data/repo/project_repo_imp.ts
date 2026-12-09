@@ -1,5 +1,6 @@
 import type { ApiResponse } from "../../../../types/api_response";
 import type { CreateProjectRequestEntity } from "../../domain/entity/create_project_request_entity";
+import type { ProjectEntity } from "../../domain/entity/project_entity";
 import type { IProjectRepo } from "../../domain/repo/project_repo";
 import type { IProjectDataSource } from "../data_source/project_data_source";
 
@@ -13,5 +14,9 @@ export class ProjectRepoImp implements IProjectRepo {
     request: CreateProjectRequestEntity,
   ): Promise<ApiResponse<void>> {
     return this.projectDataSource.createProject(request);
+  }
+
+  getProjects(): Promise<ApiResponse<ProjectEntity[]>> {
+    return this.projectDataSource.getProjects();
   }
 }

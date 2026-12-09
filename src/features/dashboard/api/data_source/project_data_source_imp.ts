@@ -2,8 +2,11 @@ import type { ApiResponse } from "../../../../types/api_response";
 import { executeRequest } from "../../../../utils/handle_api";
 import type { IProjectDataSource } from "../../data/data_source/project_data_source";
 import type { CreateProjectRequestEntity } from "../../domain/entity/create_project_request_entity";
+import type { ProjectEntity } from "../../domain/entity/project_entity";
 import { ProjectService } from "../client/project_service";
+import type { ProjectDTO } from "../dto/project_dto";
 import { toCreateProjectRequest } from "../mapper/to_create_project_request";
+import { toProjectEntity } from "../mapper/to_project_entity";
 
 export class ProjectDataSourceImp implements IProjectDataSource {
   private readonly projectService: ProjectService;
@@ -20,6 +23,18 @@ export class ProjectDataSourceImp implements IProjectDataSource {
       fallbackError: "Create project failed",
       mapSuccess: () => undefined,
       requireBody: false,
+    });
+  }
+
+  async getProjects(): Promise<ApiResponse<ProjectEntity[]>> {
+    return executeRequest({
+      callback: () => this.projectService.getProjects(),
+      fallbackError: "Get projects failed",
+      mapSuccess: (data) => {
+        
+        return (data as ProjectDTO[]).map(toProjectEntity);
+      },
+      requireBody: true,
     });
   }
 }
