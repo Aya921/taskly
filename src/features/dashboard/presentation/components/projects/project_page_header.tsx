@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "../../../../../shared/components/breadcrumbs";
+
 interface ProjectPageHeaderProps {
   title: string;
   subtitle?: string;
@@ -8,7 +10,8 @@ export function ProjectPageHeader({
   subtitle,
 }: ProjectPageHeaderProps) {
   return (
-    <div className="flex flex-col gap-1 md:gap-[4px]">
+    <div className="flex flex-col gap-1 md:gap-4">
+      <Breadcrumbs />
       <p className="text-heading-h1 text-primary-default md:text-display-medium">
         {title}
       </p>

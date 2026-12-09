@@ -41,17 +41,26 @@ export const router = createBrowserRouter([
             element: <UserRouter />,
             children: [
               {
-                element: <LayoutPage />,
-                children: [
-                  {
-                    path: RoutesName.projects,
-                    element: <ProjectPage />,
-                  },
-                  {
-                    path: `${RoutesName.projects}/${RoutesName.addProject}`,
-                    element: <AddProjectPage />,
-                  },
-                ],
+                
+                  element: <LayoutPage />,
+                  children: [
+                    {
+                      path: RoutesName.projects,
+                      handle: { crumb: "Projects" },
+                      children: [
+                        {
+                          index: true,
+                          element: <ProjectPage />,
+                        },
+                        {
+                          path: RoutesName.addProject,
+                          element: <AddProjectPage />,
+                          handle: { crumb: "Add New Project" },
+                        },
+                      ],
+                    },
+                  ],
+                
               },
             ],
           },
