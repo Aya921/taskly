@@ -1,18 +1,20 @@
-import { Link } from "react-router";
+import {  NavLink } from "react-router";
 type MobileNavbarItemProps = {
   Icon: React.ElementType;
   label: string;
   href: string;
+  end?: boolean;
 };
 
-export function MobileNavbarItem({ Icon, label, href }: MobileNavbarItemProps) {
+export function MobileNavbarItem({ Icon, label, href, end }: Readonly<MobileNavbarItemProps>) {
   return (
-    <Link
+    <NavLink
       to={href}
-      className="flex flex-col items-center justify-center gap-[2px]"
+      end={end}
+      className={({ isActive }) => `flex flex-col items-center justify-center gap-[2px] ${isActive ? "text-primary-default text-micro" : "text-palette-005 text-micro-2"}`}
     >
       <Icon className="h-[20px] w-[20px]" />
-      <span className="text-micro-2 text-palette-005">{label}</span>
-    </Link>
+      <span >{label}</span>
+    </NavLink>
   );
 }
