@@ -10,6 +10,10 @@ import { UserRouter } from "./user_router";
 import { LayoutPage } from "../layout/pages/layout_page";
 import { AddProjectPage } from "../features/dashboard/presentation/pages/add_project_page";
 import { ProjectPage } from "../features/dashboard/presentation/pages/project_page";
+import { EpicsPage } from "../features/dashboard/presentation/pages/epics_page";
+import { TasksPage } from "../features/dashboard/presentation/pages/task_page";
+import { MembersPage } from "../features/dashboard/presentation/pages/members_page";
+import { EditProjectPage } from "../features/dashboard/presentation/pages/edit_page";
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +60,26 @@ export const router = createBrowserRouter([
                           path: RoutesName.addProject,
                           element: <AddProjectPage />,
                           handle: { crumb: "Add New Project" },
+                        },
+                        {
+                          path: RoutesName.epics,
+                          element: <EpicsPage />,
+                          handle: { crumb: "Epics" },
+                        },
+                        {
+                          path: RoutesName.tasks,
+                          element: <TasksPage />,
+                          handle: { crumb: "Tasks" },
+                        },
+                        {
+                          path: RoutesName.members,
+                          element: <MembersPage />,
+                          handle: { crumb: "Members" },
+                        },
+                        {
+                          path: RoutesName.editProject,
+                          element: <EditProjectPage />,
+                          handle: { crumb: "Edit Project" },
                         },
                       ],
                     },

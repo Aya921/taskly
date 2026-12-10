@@ -12,7 +12,9 @@ export const SidebarSubItem = ({
   icon,
   title,
   href,
+
 }: SidebarSubItemProps) => {
+
   return (
     <NavLink
       to={href}
@@ -20,7 +22,8 @@ export const SidebarSubItem = ({
       className={({ isActive }) =>
         `flex h-[40px] items-center gap-[12px] rounded-full ${
           isCollapsed ? "justify-center" : "px-[16px]"
-        } ${isActive ? "bg-[#F2F3FF]" : ""}`
+        } ${isActive ? "bg-palette-003" : ""}`
+        
       }
     >
       {icon}

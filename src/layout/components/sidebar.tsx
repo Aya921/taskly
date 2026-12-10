@@ -6,13 +6,11 @@ import FileIcon from "../../assets/images/file.svg?react";
 import ArrowLeftIcon from "../../assets/images/arrowLeft.svg?react";
 import LogoutIcon from "../../assets/images/logout.svg?react";
 import { useAuth } from "../../hooks/use_auth";
-import EpicsIcon from "../../assets/images/epics.svg?react";
-import TaskIcon from "../../assets/images/task.svg?react";
-import MemberIcon from "../../assets/images/member.svg?react";
-import DetailsIcon from "../../assets/images/details.svg?react";
+
 import StatisticsIcon from "../../assets/images/statistics.svg?react";
-import FolderIcon from "../../assets/images/folder.svg?react";
+
 import { RoutesName } from "../../routes/routes_name";
+import { Subitems } from "./subitems";
 
 type SidebarProps = {
   onClose?: () => void;
@@ -20,7 +18,12 @@ type SidebarProps = {
 };
 export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
-  const [openSubItems, setOpenSubItems] = useState(false);
+  const [openSubItems, setOpenSubItems] = useState(true);
+
+
+  const handleOpenSubItems = () => {
+    setOpenSubItems((prev) => !prev);
+  }
 
   const { logout } = useAuth();
   return (
@@ -41,33 +44,23 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
             isCollapsed={isCollapsed}
             icon={<FileIcon className="h-[16px] w-[20px]" />}
             title="Projects"
-            href={RoutesName.addProject}
+            href={RoutesName.projects}
+            activePaths={[
+              RoutesName.projects,
+              `${RoutesName.projects}/${RoutesName.addProject}`,
+            ]}
           />
           <SidebarItem
             isCollapsed={isCollapsed}
             icon={<StatisticsIcon className="h-[16px] w-[20px]" />}
             title="My Statistics"
-            href="/projects"
+            href={"/"}
+           
           />
 
           {/* subitems */}
 
-          <div className="my-[26px] border-t border-palette-010 py-4">
-            <SidebarItem
-              isCollapsed={isCollapsed}
-              icon={<FolderIcon className="h-[20px] w-[20px]" />}
-              title="My Active Projects"
-              href="/projects"
-              openSubItems={openSubItems}
-              onOpenSubItems={() => setOpenSubItems((prev) => !prev)}
-              subItems={[
-                { title: "Epics", href: `/`, icon: <EpicsIcon /> },
-                { title: "Tasks", href: `/`, icon: <TaskIcon /> },
-                { title: "Members", href: `/`, icon: <MemberIcon /> },
-                { title: "Details", href: `/`, icon: <DetailsIcon /> },
-              ]}
-            />
-          </div>
+          <Subitems isCollapsed={isCollapsed} openSubItems={openSubItems} onOpenSubItems={handleOpenSubItems} />
         </div>
 
         <div>

@@ -4,4 +4,8 @@ export const RoutesName = {
   login: "/login",
   addProject: "add",
   projects: "/project",
+  epics: ":projectId/epic",
+  tasks: ":projectId/task",
+  members: ":projectId/member",
+  editProject: ":projectId/edit",
 };

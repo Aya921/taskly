@@ -16,6 +16,7 @@ export function ProjectsGrid({ projects }: Readonly<ProjectsGridProps>) {
           title={project.name}
           description={project.description}
           createdAt={formatCreatedAt(project.createdAt)}
+          projectId={project.id}
         />
       ))}
       <AddProjectCard />
