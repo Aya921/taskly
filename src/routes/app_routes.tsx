@@ -6,6 +6,7 @@ import { SignupPage } from "../features/auth/presentation/page/signup_page";
 import { LoginPage } from "../features/auth/presentation/page/login_page";
 import { AuthProvider } from "../context/auth_provider";
 import { ProtectedRoute } from "./protected_route";
+import { GuestRoute } from "./guest_route";
 import { UserRouter } from "./user_router";
 import { LayoutPage } from "../layout/pages/layout_page";
 import { AddProjectPage } from "../features/dashboard/presentation/pages/add_project_page";
@@ -24,16 +25,21 @@ export const router = createBrowserRouter([
         element: <Navigate to={RoutesName.login} replace />,
       },
       {
-        element: <AuthLayout />,
-        errorElement: <RouteErrorPage />,
+        element: <GuestRoute />,
         children: [
           {
-            path: RoutesName.signup,
-            element: <SignupPage />,
-          },
-          {
-            path: RoutesName.login,
-            element: <LoginPage />,
+            element: <AuthLayout />,
+            errorElement: <RouteErrorPage />,
+            children: [
+              {
+                path: RoutesName.signup,
+                element: <SignupPage />,
+              },
+              {
+                path: RoutesName.login,
+                element: <LoginPage />,
+              },
+            ],
           },
         ],
       },

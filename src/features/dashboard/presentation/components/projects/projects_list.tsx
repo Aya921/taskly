@@ -7,10 +7,12 @@ export function ProjectsList() {
   return (
     <>
       <ProjectsListHeader />
-      <ProjectsGrid />
-      <div className="mt-2 flex justify-end md:mt-4">
-        <Pagination />
-      </div>
+     <div className="flex flex-col justify-between items-end h-full  ">
+     <ProjectsGrid />
+      
+      <Pagination />
+     </div>
+     
       <CreateProjectFab />
     </>
   );

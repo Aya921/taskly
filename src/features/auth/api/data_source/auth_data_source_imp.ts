@@ -56,4 +56,13 @@ export class AuthDataSourceImp implements IAuthDataSource {
       requireBody: true,
     });
   }
+
+  async logout(): Promise<ApiResponse<void>> {
+    return executeRequest({
+      callback: () => this.authService.logout(),
+      fallbackError: "Logout failed",
+      mapSuccess: () => undefined,
+      requireBody: false,
+    });
+  }
 }

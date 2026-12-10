@@ -11,7 +11,7 @@ export class AuthService {
       method: "POST",
       body: JSON.stringify(req),
       headers: createApiHeaders({
-        //TODO: ask about this authorization
+       
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       }),
     });
@@ -46,6 +46,15 @@ export class AuthService {
       `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/user`,
       {
         method: "GET",
+      },
+    );
+  }
+
+  async logout() {
+    return fetchRequestWrapper(
+      `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/logout`,
+      {
+        method: "POST",
       },
     );
   }

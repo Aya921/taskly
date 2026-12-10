@@ -6,6 +6,8 @@ import FileIcon from "../../assets/images/file.svg?react";
 import ArrowLeftIcon from "../../assets/images/arrowLeft.svg?react";
 import LogoutIcon from "../../assets/images/logout.svg?react";
 import { useAuth } from "../../hooks/use_auth";
+import { logoutUseCase } from "../../di/auth_di";
+import { toast } from "sonner";
 
 import StatisticsIcon from "../../assets/images/statistics.svg?react";
 
@@ -26,6 +28,24 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
   }
 
   const { logout } = useAuth();
+
+    const handleLogout = async () => {
+      toast.loading("Logging out...");
+      try {
+        const response = await logoutUseCase.execute();
+        if (!response.success) {
+          toast.error(response.error ?? "Something went wrong when logout");
+        } else {
+          toast.success("Logged out successfully");
+        }
+        logout();
+
+      } catch (error) {
+        toast.error(error as string ?? "Something went wrong when logout");
+      } finally {
+        toast.dismiss();
+      }
+    };
   return (
     <aside
       className={`flex shrink-0 flex-col justify-between bg-palette-003 p-[16px] ${
@@ -77,7 +97,7 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
           />
 
           <SidebarButton
-            onClick={logout}
+            onClick={() => void handleLogout()}
             icon={<LogoutIcon className="h-[18px] w-[18px]" />}
             title="Logout"
             titleClassName={`text-body-medium text-status-error`}

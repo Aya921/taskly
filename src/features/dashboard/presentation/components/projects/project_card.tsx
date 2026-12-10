@@ -37,23 +37,17 @@ export function ProjectCard({
         <ProjectPagesIcons
           icon={<TasksIcon className="h-4 w-4" />}
           label="Tasks"
-          onClick={() => {
-           void  navigate(`${RoutesName.tasks.replace(":projectId", projectId)}`);
-          }}
+          onClick={() => {}}
         />
         <ProjectPagesIcons
           icon={<MembersIcon className="h-4 w-4" />}
           label="Members"
-          onClick={() => {
-           void  navigate(`${RoutesName.members.replace(":projectId", projectId)}`);
-          }}
+          onClick={() => {}}
         />
         <ProjectPagesIcons
           icon={<EditProjectIcon className="h-4 w-4" />}
           label="Edit"
-          onClick={() => {
-           void  navigate(`${RoutesName.editProject.replace(":projectId", projectId)}`);
-          }}
+          onClick={() => {}}
         />
       </div>
 

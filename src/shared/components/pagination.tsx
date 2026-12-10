@@ -1,3 +1,5 @@
+import { Button } from "./button";
+
 const pageButtonClassName =
   "flex h-10 w-10 items-center justify-center rounded-[6px] border border-palette-037 bg-background-default text-label-medium text-palette-001";
 
@@ -28,15 +30,16 @@ export function Pagination() {
       className="flex items-center justify-center gap-2"
     >
       {paginationItems.map((item) => (
-        <button
+        <Button
           key={item.id}
           type="button"
+          isValid={true}
           aria-label={item.ariaLabel}
           aria-current={item.isActive ? "page" : undefined}
           className={item.isActive ? activePageButtonClassName : pageButtonClassName}
         >
           {item.label}
-        </button>
+        </Button>
       ))}
     </nav>
   );
