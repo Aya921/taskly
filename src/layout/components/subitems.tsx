@@ -18,17 +18,14 @@ export function Subitems({ isCollapsed, openSubItems, onOpenSubItems }: Readonly
     const section=match?.params.section;
     const baseUrl = `${RoutesName.projects}/`; 
     if(!projectId || !section) return null;
-    console.log(projectId)
-    console.log(section)
-    console.log(generatePath(baseUrl + RoutesName.epics, { projectId }));
-
+   
     return(
         <div className="my-[26px] border-t border-palette-010 py-4">
         <DropdownItem
           isCollapsed={isCollapsed}
           icon={<FolderIcon className="h-[20px] w-[20px]" />}
           title="My Active Projects"
-       
+          projectId={projectId}
           openSubItems={openSubItems}
           onOpenSubItems={onOpenSubItems}
           subItems={[

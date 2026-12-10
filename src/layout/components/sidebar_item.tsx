@@ -12,10 +12,7 @@ export const SidebarItem = ({ isCollapsed, icon, title, href, activePaths }: Sid
   const { pathname } = useLocation();
 
   const customActive = activePaths?.some((path) => matchPath({ path, end: true }, pathname));
-  console.log(pathname)
-  console.log(activePaths)
-  console.log("customActive",customActive)
-
+  
   return (
     <div className="flex w-full flex-col">
       <div className="flex h-[40px] items-center rounded-[4px]">
@@ -24,8 +21,7 @@ export const SidebarItem = ({ isCollapsed, icon, title, href, activePaths }: Sid
           title={title}
           className={({ isActive }) => {
             const active = activePaths ? customActive : isActive;
-            console.log("active",active)
-            return `flex h-full min-w-0 flex-1 items-center gap-[12px] p-2 ${active ? "bg-background-default" : ""}`;
+            return `flex h-full min-w-0 flex-1 items-center gap-[12px]  py-[10px] px-[12px]  ${active ? "bg-background-default" : ""}`;
           }}
         >
           {icon}

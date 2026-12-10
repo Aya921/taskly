@@ -38,7 +38,7 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
         isMobile={isMobile}
       />
 
-      <div className="flex flex-grow flex-col justify-between gap-[14px] overflow-y-auto">
+      <div className="flex flex-grow flex-col justify-between gap-[14px] ">
         <div>
           <SidebarItem
             isCollapsed={isCollapsed}
