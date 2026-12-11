@@ -1,18 +1,20 @@
-## Weekly Submission — Week [1]
+## Weekly Submission — Week 2
 
 ### 1. Submission Summary
 
-- completed the User Signup and Login tasks
-- make the  remember me functionality
-- make the dashboard layout and complete the responsive of it for both mobile and desktop
+- Built the projects list with loading, empty, and error states
+- Added create-project flow with form validation and the projects API
+- Wired project navigation and the mobile navbar for project sections
+- Added logout through the auth architecture, and a guest route that sends an existing session to the dashboard
 
 ### 2. Completed Tasks
 
 | Task ID | Task title | Status |
 |---|---|---|
-| TASK-01 | User Registration  | Completed |
-| TASK-02 | User Login | Completed |
-| TASK-02 | Layout | Completed|
+| TASK-01 | Projects List | Completed |
+| TASK-02 | Create Project | Completed |
+| TASK-03 | Project Navigation | Completed |
+| TASK-04 | Logout and Guest Route | Completed |
 
 ### 3. Task Demonstrations — Jam.dev
 
@@ -21,79 +23,77 @@ https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbnllfolmkmmekfmci
 
 | Task ID | Task title | Jam.dev recording |
 |---|---|---|
-| TASK-01 | User Registration | https://jam.dev/c/a962609c-9397-4ba6-8aff-8eda10e855ec |
-| TASK-02 | User Login  | https://jam.dev/c/6d576aec-20ea-4a06-8e73-bbc6f0da4c5b |
-| TASK-03 | Layout  | https://jam.dev/c/bf2473a0-9db4-401c-b5b4-a204d5721212 |
+| TASK-01 | Projects List with the four states |https://jam.dev/c/44cea27b-1695-4be6-92c2-417317d9406f |
+| TASK-02 | Create Project |https://jam.dev/c/45d2287b-1684-4f0a-a93f-dfae33b19e10 |
+| TASK-03 | Project Navigation |https://jam.dev/c/b6946d03-f82e-43ac-a080-5a74c66fa1c2 |
+| TASK-04 | Logout and Guest Route |https://jam.dev/c/7d1c295f-d801-4ef6-846f-30bea6142d0a |
 
 **Recording checklist**
-- [✔️] Every completed task has its own Jam.dev recording.
-- [✔️] The recording demonstrates the actual implementation, not just code.
-- [✔️] Main user flows and relevant edge cases are demonstrated.
-- [✔️] No credentials, API keys, personal data, or secrets are visible.
+- [✔️ ] Every completed task has its own Jam.dev recording.
+- [✔️ ] The recording demonstrates the actual implementation, not just code.
+- [✔️ ] Main user flows and relevant edge cases are demonstrated.
+- [ ✔️] No credentials, API keys, personal data, or secrets are visible.
 
 
 ### 4. Implementation Details
 
-- Implemented Signup and Login and Layout
-- Added Remember Me functionality through the authentication session handling in fetchWrapper.
-- Created a reusable, responsive Dashboard Layout for mobile and desktop.
-- Followed Clean Architecture and reusable component patterns to keep the code maintainable.
+- Loaded projects from `GET /rest/v1/rpc/get_projects` through the project clean-architecture layers, and kept the list in a projects context.
+- Showed a loading skeleton, an empty state, and an error state with retry. Project cards show the title, description, and created date.
+- Created a project from a validated form (title required, description optional) with `POST /rest/v1/projects`, then showed a success or error toast.
+- Added routes for epics, tasks, members, and edit project, with breadcrumbs and a mobile navbar that switches items when a project is open. The epics action on a project card navigates to that project's epics route.
+- Added `POST /auth/v1/logout` through the auth layers and called it from the sidebar Logout button. On success the local session is cleared and the user returns to login.
+- Added a guest route so `/login` and `/signup` redirect to the projects page when a stored session already exists.
 
 ### 5. Testing & Validation
 
-Explain how you tested the implementation. Mention any scenarios that need special attention.
-
-- [✔️ ] All submitted tasks were tested manually.
-- [ ✔️] Main user flows work as expected.
-- [ ✔️] Relevant edge cases were tested.
-- [✔️ ] Responsive behavior was checked where applicable.
-- [ ✔️] API success, loading, empty, and error states were checked where applicable.
-- [ ✔️] Browser console has no unexpected errors or React warnings.
-- [ ✔️] Network tab has no unexpected failed requests.
+- [✔️] All submitted tasks were tested manually.
+- [✔️] Main user flows work as expected.
+- [✔️] Relevant edge cases were tested.
+- [✔️] Responsive behavior was checked where applicable.
+- [✔️] API success, loading, empty, and error states were checked where applicable.
+- [✔️] Browser console has no unexpected errors or React warnings.
+- [✔️] Network tab has no unexpected failed requests.
 
 ### 6. Pre-submission Checklist
 
 **Code quality**
-- [✔️ ] Lint command passes.
-- [ ✔️] TypeScript/type checks pass.
-- [✔️ ] No unused imports or variables.
-- [✔️ ] Code follows the project's conventions.
-- [ ✔️] No unnecessary duplication or unrelated refactoring.
+- [✔️] Lint command passes.
+- [✔️] TypeScript/type checks pass.
+- [✔️] No unused imports or variables.
+- [✔️] Code follows the project's conventions.
+- [✔️] No unnecessary duplication or unrelated refactoring.
 
 **Build & stability**
-- [ ✔️] Production build completes successfully.
-- [✔️ ] No known runtime errors.
-- [✔️ ] No unexpected browser console errors or warnings.
+- [✔️] Production build completes successfully.
+- [✔️] No known runtime errors.
+- [✔️] No unexpected browser console errors or warnings.
 
 **Code cleanliness & security**
-- [✔️ ] No temporary hardcoded/mock data unless explicitly required by the task.
+- [✔️] No temporary hardcoded/mock data unless explicitly required by the task.
 - [✔️ ] No unnecessary `console.log` or debugging statements.
-- [✔️ ] No commented-out or dead code.
-- [✔️ ] No temporary files or unused assets.
-- [ ✔️] No exposed secrets, API keys, tokens, or credentials.
+- [ ✔️] No commented-out or dead code.
+- [✔️] No temporary files or unused assets.
+- [✔️] No exposed secrets, API keys, tokens, or credentials.
 
 **Git & PR**
-- [ ✔️ ] All weekly tasks are included in this PR.
-- [✔️ ] No unrelated changes are included.
-- [✔️ ] Commit messages are meaningful.
-- [ ✔️] I reviewed the complete diff before requesting review.
-- [✔️ ] No merge conflicts remain with the target branch.
+- [✔️] All weekly tasks are included in this PR.
+- [✔️] No unrelated changes are included.
+- [✔️] Commit messages are meaningful.
+- [✔️] I reviewed the complete diff before requesting review.
+- [✔️] No merge conflicts remain with the target branch.
 
 ### 8. Challenges, Questions & Mentor Feedback
 
-- **Challenges / blockers:** The remember me functionality and the responsive of the layout
+- **Challenges / blockers:** Mapping the pages of the project epics/member/tasks/edit to its page and appear in the sidebar with active state
 - **Questions:** None
-- **Areas where I want feedback:** The remember me functionality at the fetchWrapper file and the layout folder
-
+- **Areas where I want feedback:** the navigation logic og the pages of the project epics/member/tasks/edit to its page
 ### 9. Self-review
 
-- I reviewed the Signup and Login flows to ensure that authentication works correctly, including form validation, error handling, and the Remember Me functionality.
+- I reviewed the projects list for loading, empty, and error states, and the create-project form for validation and API success and failure.
+- I reviewed project navigation, breadcrumbs, and the mobile navbar on project and non-project screens.
+- I reviewed logout from the sidebar and the guest route when a session is already stored.
+- Epics, tasks, members, and edit project are routed, but those pages are still placeholders. Pagination is still a static UI. `getProjects` still has a `console.log` and a commented request body.
 
-- I also reviewed the dashboard layout, focusing on component structure, code reusability, and responsive behavior across mobile and desktop screen sizes.
-
-- I checked the fetchWrapper implementation, layout components, and overall code organization to ensure consistency with the project's architecture
-
-- Further improve in responsive for the sidebar in layout .
 ---
 
 > By submitting this PR, I confirm that I reviewed the changes and that the checklist above accurately reflects the current state of my work.

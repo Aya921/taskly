@@ -18,6 +18,7 @@ export function AddProjectForm() {
     formState: { errors, isValid, isSubmitting },
     reset,
     control,
+    getValues,
   } = useForm<TInitializeNewProjectSchema>({
     resolver: zodResolver(initializeNewProjectSchema),
     defaultValues: {
@@ -36,6 +37,8 @@ export function AddProjectForm() {
     if (response.success) {
       toast.success("Project created successfully");
       reset();
+   
+console.log(getValues());
     } else {
       toast.error(
         response.error ??

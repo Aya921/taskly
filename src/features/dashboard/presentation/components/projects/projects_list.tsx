@@ -7,11 +7,10 @@ export function ProjectsList() {
   return (
     <>
       <ProjectsListHeader />
-     <div className="flex flex-col justify-between items-end h-full  ">
-     <ProjectsGrid />
-      
-      <Pagination />
-     </div>
+      <div className="flex h-full w-full flex-col justify-between gap-6">
+        <ProjectsGrid />
+        <Pagination />
+      </div>
      
       <CreateProjectFab />
     </>

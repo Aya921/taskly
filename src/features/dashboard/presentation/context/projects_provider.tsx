@@ -17,7 +17,8 @@ export function ProjectsProvider({
 
   useEffect(() => {
     let ignore = false;
-    
+    setIsLoading(true);
+    setErrorMessage(null);
 
     void getProjectsUseCase.execute().then((response) => {
       if (ignore) return;
@@ -41,6 +42,7 @@ export function ProjectsProvider({
   }, [reloadKey]);
 
   const refetch = useCallback(() => {
+    setIsLoading(true);
     setErrorMessage(null);
     setReloadKey((key) => key + 1);
   }, []);

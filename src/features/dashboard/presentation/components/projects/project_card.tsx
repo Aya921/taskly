@@ -20,6 +20,11 @@ export function ProjectCard({
   projectId,
 }: Readonly<ProjectCardProps>) {
   const navigate = useNavigate();
+
+  const openProjectPage = (path: string) => {
+    void navigate(path.replace(":projectId", projectId));
+  };
+
   return (
     <div className="flex flex-col justify-between gap-2 rounded-[8px] border border-palette-016 bg-background-default p-5 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] md:gap-2 md:p-6">
       <p className="text-heading-h3-2 text-primary-default">{title}</p>
@@ -30,24 +35,22 @@ export function ProjectCard({
         <ProjectPagesIcons
           icon={<EpicsIcon className="h-4 w-4" />}
           label="Epics"
-          onClick={() => {
-           void  navigate(`${RoutesName.epics.replace(":projectId", projectId)}`);
-          }}
+          onClick={() => openProjectPage(RoutesName.epics)}
         />
         <ProjectPagesIcons
           icon={<TasksIcon className="h-4 w-4" />}
           label="Tasks"
-          onClick={() => {}}
+          onClick={() => openProjectPage(RoutesName.tasks)}
         />
         <ProjectPagesIcons
           icon={<MembersIcon className="h-4 w-4" />}
           label="Members"
-          onClick={() => {}}
+          onClick={() => openProjectPage(RoutesName.members)}
         />
         <ProjectPagesIcons
           icon={<EditProjectIcon className="h-4 w-4" />}
           label="Edit"
-          onClick={() => {}}
+          onClick={() => openProjectPage(RoutesName.editProject)}
         />
       </div>
 
