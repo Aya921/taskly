@@ -1,73 +1,35 @@
-import { Link } from "react-router";
-import { SidebarSubItem } from "./sidebar_subitem";
-import ArrowLeftIcon from "../../assets/images/arrowLeft.svg?react";
+import { NavLink, matchPath, useLocation } from "react-router";
 
 type SidebarItemProps = {
   isCollapsed: boolean;
   icon: React.ReactNode;
   title: string;
   href: string;
-  subItems?: { title: string; href: string; icon: React.ReactNode }[];
-  openSubItems?: boolean;
-  onOpenSubItems?: () => void;
+  activePaths?: string[];
 };
 
-export const SidebarItem = ({
-  isCollapsed,
-  icon,
-  title,
-  href,
-  subItems,
-  openSubItems,
-  onOpenSubItems,
-}: SidebarItemProps) => {
+export const SidebarItem = ({ isCollapsed, icon, title, href, activePaths }: SidebarItemProps) => {
+  const { pathname } = useLocation();
+
+  const customActive = activePaths?.some((path) => matchPath({ path, end: true }, pathname));
+  
   return (
-    <div className={`flex flex-col ${isCollapsed ? "" : "w-[244px]"}`}>
+    <div className="flex w-full flex-col">
       <div className="flex h-[40px] items-center rounded-[4px]">
-        <Link
+        <NavLink
           to={href}
-          className="flex h-full min-w-0 flex-1 items-center gap-[12px] p-2"
+          title={title}
+          className={({ isActive }) => {
+            const active = activePaths ? customActive : isActive;
+            return `flex h-full min-w-0 flex-1 items-center gap-[12px]  py-[10px] px-[12px]  ${active ? "bg-background-default" : ""}`;
+          }}
         >
           {icon}
-          <p
-            className={`truncate text-body-medium text-primary-default ${isCollapsed ? "hidden" : ""}`}
-          >
+          <p className={`truncate text-body-medium text-primary-default ${isCollapsed ? "hidden" : ""}`}>
             {title}
           </p>
-        </Link>
-
-        {subItems && !isCollapsed && (
-          <button
-            type="button"
-            onClick={onOpenSubItems}
-            aria-expanded={openSubItems}
-            aria-label={`Toggle ${title}`}
-            className="flex h-full items-center px-2"
-          >
-            <ArrowLeftIcon
-              className={`h-[12px] w-[12px] ${openSubItems ? "rotate-90" : "-rotate-90"}`}
-            />
-          </button>
-        )}
+        </NavLink>
       </div>
-
-      {/* will handle the case of isCollapsed and subitems be flyout latter */}
-
-      {subItems && openSubItems && !isCollapsed && (
-        <div
-          className={`flex flex-col gap-[4px] bg-background-default py-[8px] ${isCollapsed ? "" : "px-3"}`}
-        >
-          {subItems.map((subItem) => (
-            <SidebarSubItem
-              key={subItem.href}
-              isCollapsed={isCollapsed}
-              icon={subItem.icon}
-              title={subItem.title}
-              href={subItem.href}
-            />
-          ))}
-        </div>
-      )}
     </div>
   );
 };

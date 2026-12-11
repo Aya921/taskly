@@ -78,7 +78,7 @@ export function LoginForm() {
         {/* forget password */}
         <button
           type="button"
-          className="cursor-pointer text-body-medium-3 text-primary-default"
+          className="cursor-pointer text-body-medium-3 text-primary-default "
         >
           Forgot Password?
         </button>
@@ -86,6 +86,7 @@ export function LoginForm() {
 
       <Button
         isValid={isValid}
+        className="bg-linear-to-r from-[#003D9B] to-[#0052CC]"
 
         type="submit"
         loading={isSubmitting}
