@@ -37,11 +37,12 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
           toast.error(response.error ?? "Something went wrong when logout");
         } else {
           toast.success("Logged out successfully");
+          logout();
         }
-        logout();
+       
 
-      } catch (error) {
-        toast.error(error as string ?? "Something went wrong when logout");
+      } catch  {
+        toast.error( "Something went wrong when logout please try again later");
       } finally {
         toast.dismiss();
       }
