@@ -9,4 +9,5 @@ export interface IAuthRepo {
   login(request: LoginRequestEntity): Promise<ApiResponse<LoginResponseEntity>>;
   refresh(refreshToken: string): Promise<ApiResponse<LoginResponseEntity>>;
   getUserData(): Promise<ApiResponse<UserEntity>>;
+  logout(): Promise<ApiResponse<void>>;
 }

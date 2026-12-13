@@ -5,6 +5,7 @@ import { shouldRefreshToken } from "../utils/should_refresh_token";
 import { useState, useEffect } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { RoutesName } from "./routes_name";
+import { LoadingState } from "../shared/components/states/loading_state";
 
 export function ProtectedRoute() {
   const location = useLocation();
@@ -40,7 +41,7 @@ export function ProtectedRoute() {
     void refreshTokenHandler();
   }, [isChecking]);
 
-  if (isChecking) return <div>Loading...</div>;
+  if (isChecking) return <div><LoadingState/></div>;
   if (!getToken()) {
     return (
       <Navigate to={RoutesName.login} replace state={{ from: location }} />

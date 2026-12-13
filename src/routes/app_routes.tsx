@@ -6,9 +6,15 @@ import { SignupPage } from "../features/auth/presentation/page/signup_page";
 import { LoginPage } from "../features/auth/presentation/page/login_page";
 import { AuthProvider } from "../context/auth_provider";
 import { ProtectedRoute } from "./protected_route";
+import { GuestRoute } from "./guest_route";
 import { UserRouter } from "./user_router";
 import { LayoutPage } from "../layout/pages/layout_page";
+import { AddProjectPage } from "../features/dashboard/presentation/pages/add_project_page";
 import { ProjectPage } from "../features/dashboard/presentation/pages/project_page";
+import { EpicsPage } from "../features/dashboard/presentation/pages/epics_page";
+import { TasksPage } from "../features/dashboard/presentation/pages/task_page";
+import { MembersPage } from "../features/dashboard/presentation/pages/members_page";
+import { EditProjectPage } from "../features/dashboard/presentation/pages/edit_page";
 
 export const router = createBrowserRouter([
   {
@@ -19,16 +25,21 @@ export const router = createBrowserRouter([
         element: <Navigate to={RoutesName.login} replace />,
       },
       {
-        element: <AuthLayout />,
-        errorElement: <RouteErrorPage />,
+        element: <GuestRoute />,
         children: [
           {
-            path: RoutesName.signup,
-            element: <SignupPage />,
-          },
-          {
-            path: RoutesName.login,
-            element: <LoginPage />,
+            element: <AuthLayout />,
+            errorElement: <RouteErrorPage />,
+            children: [
+              {
+                path: RoutesName.signup,
+                element: <SignupPage />,
+              },
+              {
+                path: RoutesName.login,
+                element: <LoginPage />,
+              },
+            ],
           },
         ],
       },
@@ -40,13 +51,46 @@ export const router = createBrowserRouter([
             element: <UserRouter />,
             children: [
               {
-                element: <LayoutPage />,
-                children: [
-                  {
-                    path: RoutesName.projects,
-                    element: <ProjectPage />,
-                  },
-                ],
+                
+                  element: <LayoutPage />,
+                  children: [
+                    {
+                      path: RoutesName.projects,
+                      handle: { crumb: "Projects" },
+                      children: [
+                        {
+                          index: true,
+                          element: <ProjectPage />,
+                        },
+                        {
+                          path: RoutesName.addProject,
+                          element: <AddProjectPage />,
+                          handle: { crumb: "Add New Project" },
+                        },
+                        {
+                          path: RoutesName.epics,
+                          element: <EpicsPage />,
+                          handle: { crumb: "Epics" },
+                        },
+                        {
+                          path: RoutesName.tasks,
+                          element: <TasksPage />,
+                          handle: { crumb: "Tasks" },
+                        },
+                        {
+                          path: RoutesName.members,
+                          element: <MembersPage />,
+                          handle: { crumb: "Members" },
+                        },
+                        {
+                          path: RoutesName.editProject,
+                          element: <EditProjectPage />,
+                          handle: { crumb: "Edit Project" },
+                        },
+                      ],
+                    },
+                  ],
+                
               },
             ],
           },

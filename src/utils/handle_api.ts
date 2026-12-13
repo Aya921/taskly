@@ -44,6 +44,7 @@ export async function executeRequest<T>({
   try {
     const response = await callback();
     const data = await readJsonSafe(response);
+    
     if (!response.ok) {
       return failure(extractFailure(data, fallbackError), response.status);
     }
@@ -51,11 +52,13 @@ export async function executeRequest<T>({
       return failure("Invalid response body", response.status);
     }
     try {
+      
       return { success: true, data: mapSuccess(data) };
     } catch {
       return failure("Unexpected response format", response.status);
     }
   } catch (e) {
+    
     return failure(e instanceof Error ? e.message : "Unknown error");
   }
 }

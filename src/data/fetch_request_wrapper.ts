@@ -40,6 +40,13 @@ export function refreshToken(): Promise<LoginResponseEntity> {
   return refreshPromise;
 }
 
+export function createApiHeaders(init?: HeadersInit): Headers {
+  const headers = new Headers(init);
+  headers.set("Content-Type", "application/json");
+  headers.set("apikey", import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
+  return headers;
+}
+
 export async function fetchRequestWrapper(
   url: string,
   options: RequestInit,
@@ -57,7 +64,7 @@ export async function fetchRequestWrapper(
     const newToken = await refreshToken();
     if (newToken) token = newToken;
   }
-  const headers = new Headers(options.headers);
+  const headers = createApiHeaders(options.headers);
   headers.set("Authorization", `Bearer ${token.access_token}`);
   let response = await fetch(url, {
     ...options,

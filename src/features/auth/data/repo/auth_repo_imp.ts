@@ -24,4 +24,7 @@ export class AuthRepoImp implements IAuthRepo {
   getUserData(): Promise<ApiResponse<UserEntity>> {
     return this.authDataSource.getUserData();
   }
+  logout(): Promise<ApiResponse<void>> {
+    return this.authDataSource.logout();
+  }
 }

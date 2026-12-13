@@ -1,4 +1,7 @@
-import { fetchRequestWrapper } from "../../../../data/fetch_request_wrapper";
+import {
+  createApiHeaders,
+  fetchRequestWrapper,
+} from "../../../../data/fetch_request_wrapper";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
 import type { SignupRequestDTO } from "../dto/signup_request_dto";
 
@@ -7,12 +10,10 @@ export class AuthService {
     return fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/signup`, {
       method: "POST",
       body: JSON.stringify(req),
-      headers: {
-        "Content-Type": "application/json",
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        //TODO: ask about this authorization
+      headers: createApiHeaders({
+       
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-      },
+      }),
     });
   }
 
@@ -22,12 +23,9 @@ export class AuthService {
       {
         method: "POST",
         body: JSON.stringify(req),
-        headers: {
-          "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          //TODO: ask about this authorization
+        headers: createApiHeaders({
           Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
+        }),
       },
     );
   }
@@ -37,10 +35,7 @@ export class AuthService {
       `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`,
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        },
+        headers: createApiHeaders(),
         body: JSON.stringify({ refresh_token: refreshToken }),
       },
     );
@@ -51,10 +46,15 @@ export class AuthService {
       `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/user`,
       {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        },
+      },
+    );
+  }
+
+  async logout() {
+    return fetchRequestWrapper(
+      `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/logout`,
+      {
+        method: "POST",
       },
     );
   }
