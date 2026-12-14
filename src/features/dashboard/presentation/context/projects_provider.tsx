@@ -17,9 +17,6 @@ export function ProjectsProvider({
 
   useEffect(() => {
     let ignore = false;
-    setIsLoading(true);
-    setErrorMessage(null);
-
     void getProjectsUseCase.execute().then((response) => {
       if (ignore) return;
 
