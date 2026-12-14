@@ -40,7 +40,7 @@ export function InputField({
     <div className={cn("flex w-full min-w-0 flex-col gap-[6px]", className)}>
       <label
         htmlFor={label}
-        className={`${labelClassName} text-caption text-palette-012`}
+        className={cn("text-caption text-palette-012", labelClassName)}
       >
         {label}
         {required && (

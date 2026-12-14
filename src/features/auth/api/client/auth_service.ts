@@ -2,6 +2,7 @@ import {
   createApiHeaders,
   fetchRequestWrapper,
 } from "../../../../data/fetch_request_wrapper";
+import type { ForgetPasswordRequestEntity } from "../../domain/entity/forget_password_request_entity";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
 import type { SignupRequestDTO } from "../dto/signup_request_dto";
 
@@ -28,6 +29,16 @@ export class AuthService {
         }),
       },
     );
+  }
+
+  async forgetPassword(req: ForgetPasswordRequestEntity) {
+    return fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/recover`, {
+      method: "POST",
+      body: JSON.stringify(req),
+      headers: createApiHeaders({
+        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+      }),
+    });
   }
 
   async refresh(refreshToken: string) {

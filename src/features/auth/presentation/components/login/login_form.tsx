@@ -7,9 +7,10 @@ import { toast } from "sonner";
 import { loginSchema, type TLoginSchema } from "../../types/login_schema";
 import { loginUseCase } from "../../../../../di/auth_di";
 import { useAuth } from "../../../../../hooks/use_auth";
+import { useNavigate } from "react-router";
+import { RoutesName } from "../../../../../routes/routes_name";
 export function LoginForm() {
-  
-  
+  const navigate = useNavigate();
   const [rememberMe, setRememberMe] = useState<boolean>(false);
   const { handleSetLoginResponse } = useAuth();
   const {
@@ -78,9 +79,7 @@ export function LoginForm() {
         </div>
         {/* forget password */}
         <button
-        onClick={() => {
-          // will navigate to the forgot password page
-        }}
+          onClick={() => void navigate(RoutesName.forgetPassword)}
           type="button"
           className="cursor-pointer text-body-medium-3 text-primary-default "
         >

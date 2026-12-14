@@ -1,19 +1,25 @@
 import { PasswordCheckItem } from "./password_check_item";
-import { useWatch, type Control } from "react-hook-form";
-import type { TSignupSchema } from "../../../types/signup_schema";
+import {
+  useWatch,
+  type Control,
+  type FieldValues,
+  type Path,
+} from "react-hook-form";
 import { passwordRules } from "../../../types/password_rule_type";
 import { cn } from "../../../../../../shared/utils/cn";
 
-type PasswordCheckProps = {
-  control: Control<TSignupSchema>;
+type PasswordCheckProps<T extends FieldValues> = {
+  control: Control<T>;
+  name?: Path<T>;
   className?: string;
 };
 
-export function PasswordCheck({
+export function PasswordCheck<T extends FieldValues>({
   control,
+  name = "password" as Path<T>,
   className,
-}: Readonly<PasswordCheckProps>) {
-  const password = useWatch({ control: control, name: "password" });
+}: Readonly<PasswordCheckProps<T>>) {
+  const password = useWatch({ control, name }) as string | undefined;
 
   return (
     <div
@@ -27,7 +33,7 @@ export function PasswordCheck({
           <PasswordCheckItem
             key={rule.label}
             rule={rule.label}
-            isValid={rule.validate(password)}
+            isValid={rule.validate(password ?? "")}
           />
         );
       })}
