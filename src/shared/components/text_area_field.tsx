@@ -1,7 +1,6 @@
-import { useWatch, type UseFormRegisterReturn } from "react-hook-form";
+import { type Control, useWatch, type UseFormRegisterReturn } from "react-hook-form";
 import { useId } from "react";
 import { cn } from "../utils/cn";
-import type { Control } from "react-hook-form";
 import type { TInitializeNewProjectSchema } from "../../features/dashboard/presentation/types/initialize_new_project_schema";
 
 type TextAreaFieldProps = {
@@ -34,7 +33,7 @@ export function TextAreaField({
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-2", className)}>
      <div className="flex items-center justify-between w-full">
-        <label htmlFor={label} className="text-caption text-palette-012">
+        <label htmlFor={inputId} className="text-caption text-palette-012">
           {label}
         </label>
         {optional && (

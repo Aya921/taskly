@@ -10,6 +10,7 @@ import {
 } from "../../types/initialize_new_project_schema";
 import { AddProjectActions } from "./add_project_actions";
 import { AddProjectIntro } from "./add_project_intro";
+import { useProjects } from "../../hooks/use_projects";
 
 export function AddProjectForm() {
   const {
@@ -18,7 +19,6 @@ export function AddProjectForm() {
     formState: { errors, isValid, isSubmitting },
     reset,
     control,
-    getValues,
   } = useForm<TInitializeNewProjectSchema>({
     resolver: zodResolver(initializeNewProjectSchema),
     defaultValues: {
@@ -27,6 +27,7 @@ export function AddProjectForm() {
     },
     mode: "onChange",
   });
+  const { refetch } = useProjects();
 
   const onSubmit: SubmitHandler<TInitializeNewProjectSchema> = async (data) => {
     const response = await createProjectUseCase.execute({
@@ -37,8 +38,7 @@ export function AddProjectForm() {
     if (response.success) {
       toast.success("Project created successfully");
       reset();
-   
-console.log(getValues());
+      refetch();
     } else {
       toast.error(
         response.error ??

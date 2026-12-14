@@ -6,11 +6,11 @@ export type TAuthContext = {
   userData: UserEntity | null;
   status: UserStatusTypes;
   handleSetUserData: (userData: UserEntity | null) => void;
-  restoreUserData: () => void;
+  restoreUserData: () => Promise<void>;
   handleSetLoginResponse: (
     loginResponse: LoginResponseEntity | null,
     rememberMe: boolean,
-  ) => void;
+  ) =>  Promise<void>;
 
   logout: () => void;
 };

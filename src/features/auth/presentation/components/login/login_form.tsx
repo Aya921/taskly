@@ -26,18 +26,19 @@ export function LoginForm() {
   });
 
   const submitForm: SubmitHandler<TLoginSchema> = async (data) => {
-    
   
-
-    const response = await loginUseCase.execute(data);
-   
-    if (response.success) {
-      handleSetLoginResponse(response.data ?? null, rememberMe);
-    } else {
-      toast.error(
-        response.error ??
-          "Something went wrong when login  Please Try Again Later",
-      );
+    try { 
+      const response = await loginUseCase.execute(data);
+  
+      if (response.success) {
+       await handleSetLoginResponse(response.data ?? null, rememberMe);
+      } else {
+        toast.error(
+          response.error ?? "Something went wrong while logging in. Please try again later.",
+        );
+      }
+    } catch {
+      toast.error("We couldn't complete your login. Please try again.");
     }
   };
 
@@ -77,6 +78,9 @@ export function LoginForm() {
         </div>
         {/* forget password */}
         <button
+        onClick={() => {
+          // will navigate to the forgot password page
+        }}
           type="button"
           className="cursor-pointer text-body-medium-3 text-primary-default "
         >

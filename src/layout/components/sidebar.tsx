@@ -29,24 +29,23 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
 
   const { logout } = useAuth();
 
-    const handleLogout = async () => {
-      toast.loading("Logging out...");
-      try {
-        const response = await logoutUseCase.execute();
-        if (!response.success) {
-          toast.error(response.error ?? "Something went wrong when logout");
-        } else {
-          toast.success("Logged out successfully");
-          logout();
-        }
-       
-
-      } catch  {
-        toast.error( "Something went wrong when logout please try again later");
-      } finally {
-        toast.dismiss();
+  const handleLogout = async () => {
+    const toastId = toast.loading("Logging out...");
+  
+    try {
+      const response = await logoutUseCase.execute();
+  
+      if (response.success) {
+        toast.success("Logged out successfully", { id: toastId });
+      } else {
+        toast.warning("You're signed out on this device, but we couldn't end the session on the server.", { id: toastId });
       }
-    };
+    } catch {
+      toast.warning("You're signed out on this device, but we couldn't end the session on the server.", { id: toastId });
+    } finally {
+      logout();
+    }
+  };
   return (
     <aside
       className={`flex shrink-0 flex-col justify-between bg-palette-003 p-[16px] ${

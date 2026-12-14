@@ -5,19 +5,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, type TSignupSchema } from "../../types/signup_schema";
 import { Button } from "../../../../../shared/components/button";
 import { registerUseCase } from "../../../../../di/auth_di";
-import { useState } from "react";
 import { toast } from "sonner";
 import { RoutesName } from "../../../../../routes/routes_name";
 import { useNavigate } from "react-router";
 
 export function SignupForm() {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
   const navigate = useNavigate();
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors, isValid },
+    formState: { errors, isValid, isSubmitting },
   } = useForm<TSignupSchema>({
     resolver: zodResolver(signupSchema),
     mode: "onChange",
@@ -31,21 +29,20 @@ export function SignupForm() {
   });
 
   const submitForm: SubmitHandler<TSignupSchema> = async (data) => {
-    setIsLoading(true);
-   
-
-    const response = await registerUseCase.execute(data);
-    setIsLoading(false);
-    if (response.success) {
-      void navigate(RoutesName.login);
-
-    
-    } else {
-      toast.error(
-        response.error ??
-          "Something went wrong when signing up Please Try Again Later",
-      );
-    }
+  
+    try {
+      const response = await registerUseCase.execute(data);
+  
+      if (response.success) {
+        void navigate(RoutesName.login);
+      } else {
+        toast.error(
+          response.error ?? "Something went wrong while signing up. Please try again later.",
+        );
+      }
+    } catch {
+      toast.error("We couldn't complete your signup. Please try again.");
+    } 
   };
 
   return (
@@ -108,8 +105,8 @@ export function SignupForm() {
       <Button
         isValid={isValid}
         type="submit"
-        loading={isLoading}
-        className="h-10 lg:h-[48px]"
+        loading={isSubmitting}
+        className="h-10 w-full bg-linear-to-r from-[#003D9B] to-[#0052CC] text-white lg:h-[48px]"
       >
         Create Account
       </Button>

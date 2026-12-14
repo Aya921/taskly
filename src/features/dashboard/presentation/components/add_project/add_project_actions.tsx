@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { Button } from "../../../../../shared/components/button";
 
 type AddProjectActionsProps = {
@@ -8,11 +9,15 @@ type AddProjectActionsProps = {
 export function AddProjectActions({
   isValid,
   isSubmitting,
-}: AddProjectActionsProps) {
+}: Readonly<AddProjectActionsProps>) {
+  const navigate = useNavigate();
   return (
     <div className="flex flex-col gap-4 pt-4 md:flex-row md:items-center md:justify-between md:gap-0">
       <Button
         isValid={true}
+        onClick={() => {
+          void navigate(-1);
+        }}
         type="button"
         className="order-2 w-full px-6 py-3 text-label-large text-primary-default md:order-1 md:w-auto md:text-label-medium md:text-palette-012"
       >
