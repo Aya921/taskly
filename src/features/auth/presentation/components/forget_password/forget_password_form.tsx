@@ -12,18 +12,18 @@ import { BackToLoginLink } from "./back_to_login_link";
 type ForgetPasswordFormProps = {
   handleResendEmail: (email: string) => Promise<void>;
   secondsLeft: number;
-  submittedEmail: string | null;
+ // submittedEmail: string | null;
 };
 export function ForgetPasswordForm({
   handleResendEmail,
-  submittedEmail,
+  //submittedEmail,
   secondsLeft,
 }: Readonly<ForgetPasswordFormProps>) {
  
   const {
     register,
     handleSubmit,
-    watch,
+   // watch,
     formState: { errors, isValid, isSubmitting },
   } = useForm<TForgetPasswordSchema>({
     resolver: zodResolver(forgetPasswordSchema),
@@ -33,8 +33,8 @@ export function ForgetPasswordForm({
     },
   });
 
-    const email = watch("email");
-    const isSubmitSameEmail=email.trim().toLowerCase() === submittedEmail?.trim().toLowerCase();
+    // const email = watch("email");
+    // const isSubmitSameEmail=email.trim().toLowerCase() === submittedEmail?.trim().toLowerCase();
 
   const submitForm: SubmitHandler<TForgetPasswordSchema> = async (data) => {
     await handleResendEmail(data.email);
@@ -58,7 +58,7 @@ export function ForgetPasswordForm({
       />
 
       <Button
-        isValid={(isValid && !isSubmitSameEmail) || secondsLeft === 0}
+        isValid={isValid&&secondsLeft===0}
         type="submit"
         loading={isSubmitting}
         className="h-auto w-full rounded-[2px] bg-linear-to-br from-[#003D9B] to-[#0052CC] py-3.5 text-label-medium shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] lg:h-12 lg:rounded-[4px] lg:bg-linear-to-b lg:py-0 lg:text-label-large"

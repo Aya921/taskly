@@ -20,7 +20,7 @@ export function ForgetPasswordPage() {
           descriptionClassName="mx-auto max-w-[278px] pb-8 pt-2 text-palette-001 lg:mx-0 lg:max-w-none lg:pb-0 lg:pt-[7px]"
         />
 
-        <ForgetPasswordForm handleResendEmail={handleResend}  submittedEmail={submittedEmail} secondsLeft={secondsLeft} />
+        <ForgetPasswordForm handleResendEmail={handleResend}  secondsLeft={secondsLeft} />
       </div>
 
       {submittedEmail && (
