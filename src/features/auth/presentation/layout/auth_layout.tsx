@@ -6,8 +6,9 @@ import { cn } from "../../../../shared/utils/cn";
 export function AuthLayout() {
   const { pathname } = useLocation();
   const isForgetPassword = pathname === RoutesName.forgetPassword;
-  const isResetPassword = pathname === RoutesName.resetPassword;
+  const isResetPassword = pathname.includes(RoutesName.resetPassword);
   const usesOwnCard = isForgetPassword || isResetPassword;
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background-default">
@@ -18,7 +19,7 @@ export function AuthLayout() {
       <div className="flex flex-1 items-center justify-center pt-1 pb-4 md:pt-2 md:pb-6 lg:pt-[16px] lg:pb-[48px]">
         <div
           className={cn(
-            "flex w-full flex-col items-center justify-center",
+            "flex w-full flex-col items-center justify-center ",
             isForgetPassword && "max-w-[448px] gap-6 px-6 md:px-0",
             isResetPassword && "max-w-[512px] px-6 md:px-0",
             !usesOwnCard &&

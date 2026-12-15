@@ -2,9 +2,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
+import { resetPasswordUseCase } from "../../../../../di/auth_di";
 import { Button } from "../../../../../shared/components/button";
 import { InputField } from "../../../../../shared/components/input_field";
 import { RoutesName } from "../../../../../routes/routes_name";
+import { RECOVERY_TOKEN_KEY } from "../../../constants/recovery_token";
 import {
   resetPasswordSchema,
   type TResetPasswordSchema,
@@ -28,9 +30,25 @@ export function ResetPasswordForm() {
     },
   });
 
-  const submitForm: SubmitHandler<TResetPasswordSchema> = () => {
-    toast.success("Password updated successfully.");
-    void navigate(RoutesName.login);
+  const submitForm: SubmitHandler<TResetPasswordSchema> = async (data) => {
+    try {
+      const response = await resetPasswordUseCase.execute({
+        password: data.password,
+      });
+
+      if (response.success) {
+        sessionStorage.removeItem(RECOVERY_TOKEN_KEY);
+        toast.success("Password updated successfully.");
+        void navigate(RoutesName.login);
+      } else {
+        toast.error(
+          response.error ??
+            "Something went wrong while updating your password. Please try again later.",
+        );
+      }
+    } catch {
+      toast.error("We couldn't update your password. Please try again.");
+    }
   };
 
   return (

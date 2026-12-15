@@ -50,6 +50,7 @@ export const router = createBrowserRouter([
                 path: RoutesName.resetPassword,
                 element: <ResetPasswordPage />,
               },
+              
             ],
           },
         ],
@@ -108,6 +109,9 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      
     ],
+
   },
+  
 ]);
