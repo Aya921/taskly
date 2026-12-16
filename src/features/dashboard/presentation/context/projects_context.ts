@@ -7,6 +7,7 @@ export type TProjectsContext = {
   errorMessage: string | null;
   hasProjects: boolean;
   refetch: () => void;
+  getProjectById: (projectId: string) => ProjectEntity | undefined;
 };
 
 export const ProjectsContext = createContext<TProjectsContext | null>(null);
