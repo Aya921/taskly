@@ -21,7 +21,7 @@ export function MembersDetails({ members }: Readonly<MembersDetailsProps>) {
         <p className="flex-1 px-8">Role</p>
       </div>
 
-      <div className="flex flex-col gap-3 md:gap-0 ">
+      <div className="flex flex-col gap-3 md:gap-0">
         {members.map((member) => (
           <MembersCard
             key={member.id}

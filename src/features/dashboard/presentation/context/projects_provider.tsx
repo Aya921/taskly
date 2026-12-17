@@ -16,7 +16,6 @@ export function ProjectsProvider({
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-   
     let ignore = false;
     void getProjectsUseCase.execute().then((response) => {
       if (ignore) return;
@@ -45,9 +44,12 @@ export function ProjectsProvider({
     setReloadKey((key) => key + 1);
   }, []);
 
-  const getProjectById = useCallback((projectId: string) => {
-    return projects.find((project) => project.id === projectId);
-  }, [projects]);
+  const getProjectById = useCallback(
+    (projectId: string) => {
+      return projects.find((project) => project.id === projectId);
+    },
+    [projects],
+  );
 
   const value = useMemo(
     () => ({

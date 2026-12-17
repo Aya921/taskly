@@ -19,7 +19,7 @@ export function MembersLoadingSkeleton() {
     <div
       aria-busy="true"
       aria-label="Loading members"
-      className="flex flex-col gap-3 max-md:-mx-2 max-md:pt-2 md:gap-11 "
+      className="flex flex-col gap-3 max-md:-mx-2 max-md:pt-2 md:gap-11"
     >
       <div className="flex items-end justify-between gap-4">
         <div className="flex w-full flex-col gap-1 md:w-auto md:gap-4">

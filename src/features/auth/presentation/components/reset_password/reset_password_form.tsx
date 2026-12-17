@@ -117,7 +117,7 @@ export function ResetPasswordForm() {
       />
 
       <Button
-        isValid={isValid&&!success}
+        isValid={isValid && !success}
         type="submit"
         loading={isSubmitting}
         className="h-auto min-h-[48px] w-full rounded-[2px] bg-linear-to-b from-[#003D9B] to-[#0052CC] py-3.5 text-label-large shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.1),0px_4px_6px_-4px_rgba(0,0,0,0.1)] lg:min-h-[56px]"

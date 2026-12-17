@@ -16,7 +16,9 @@ export function HeaderWithDescription({
 }: Readonly<HeaderWithDescriptionProps>) {
   return (
     <div className={cn("text-center", className)}>
-      <h1 className={cn("text-heading-h1 text-primary-default", titleClassName)}>
+      <h1
+        className={cn("text-heading-h1 text-primary-default", titleClassName)}
+      >
         {title}
       </h1>
 

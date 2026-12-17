@@ -4,10 +4,8 @@ import { ForgetPasswordSuccessAlert } from "../components/forget_password/forget
 import { useResendEmail } from "../hooks/use_resend_email";
 
 export function ForgetPasswordPage() {
-
-
-
-  const { handleResend,submittedEmail,secondsLeft,retryNumber } = useResendEmail();
+  const { handleResend, submittedEmail, secondsLeft, retryNumber } =
+    useResendEmail();
 
   return (
     <>
@@ -20,12 +18,19 @@ export function ForgetPasswordPage() {
           descriptionClassName="mx-auto max-w-[278px] pb-8 pt-2 text-palette-001 lg:mx-0 lg:max-w-none lg:pb-0 lg:pt-[7px]"
         />
 
-        <ForgetPasswordForm handleResendEmail={handleResend} retryNumbers={retryNumber}  secondsLeft={secondsLeft} />
+        <ForgetPasswordForm
+          handleResendEmail={handleResend}
+          retryNumbers={retryNumber}
+          secondsLeft={secondsLeft}
+        />
       </div>
 
       {submittedEmail && (
         <div className="w-full lg:border-t lg:border-palette-040">
-          <ForgetPasswordSuccessAlert retryNumber={retryNumber} secondsLeft={secondsLeft} />
+          <ForgetPasswordSuccessAlert
+            retryNumber={retryNumber}
+            secondsLeft={secondsLeft}
+          />
         </div>
       )}
     </>

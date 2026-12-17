@@ -29,20 +29,20 @@ export function SignupForm() {
   });
 
   const submitForm: SubmitHandler<TSignupSchema> = async (data) => {
-  
     try {
       const response = await registerUseCase.execute(data);
-  
+
       if (response.success) {
         void navigate(RoutesName.login);
       } else {
         toast.error(
-          response.error ?? "Something went wrong while signing up. Please try again later.",
+          response.error ??
+            "Something went wrong while signing up. Please try again later.",
         );
       }
     } catch {
       toast.error("We couldn't complete your signup. Please try again.");
-    } 
+    }
   };
 
   return (

@@ -20,10 +20,18 @@ export function EditProjectPage() {
   if (isLoadingGetProjectById) {
     return <LoadingState />;
   }
-  if (errorGetProjectById||!project) {
-    return <ErrorMessage title="Error" description={"We're having trouble retrieving your project right now. Please try again in a moment."} onClick={() => refetch()}/>;
+  if (errorGetProjectById || !project) {
+    return (
+      <ErrorMessage
+        title="Error"
+        description={
+          "We're having trouble retrieving your project right now. Please try again in a moment."
+        }
+        onClick={() => refetch()}
+      />
+    );
   }
-  
+
   const onSubmitButtonClick = async (data: TInitializeNewProjectSchema) => {
     const response = await updateProjectUseCase.execute({
       id: projectId ?? project.id,
@@ -41,16 +49,19 @@ export function EditProjectPage() {
           "Something went wrong when updating the project. Please try again later",
       );
     }
-  }
+  };
   return (
     <div className="flex flex-col px-6 md:gap-11 md:px-0">
       <FormPageHeader title="Edit Project" />
 
       <div className="mx-auto flex w-full max-w-[512px] flex-col pt-8 md:max-w-[672px] md:rounded-lg md:border md:border-palette-021 md:bg-background-default md:pt-0 md:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-        <ProjectFormLayout project={project} onSubmitButtonClick={onSubmitButtonClick} submitButtonText="Save Changes" />
+        <ProjectFormLayout
+          project={project}
+          onSubmitButtonClick={onSubmitButtonClick}
+          submitButtonText="Save Changes"
+        />
         <FormProTip />
       </div>
     </div>
   );
 }
-

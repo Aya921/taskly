@@ -13,5 +13,5 @@ export function useCountdown(initialSeconds: number = 0) {
     return () => window.clearInterval(timer);
   }, [secondsLeft]);
 
-  return { secondsLeft, start:setSecondsLeft };
+  return { secondsLeft, start: setSecondsLeft };
 }

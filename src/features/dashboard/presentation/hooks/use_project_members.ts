@@ -9,16 +9,13 @@ export const useProjectMembers = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
- 
 
   useEffect(() => {
-    console.log(projectId)
     if (!projectId) return;
 
     let ignore = false;
     void getProjectMembersUseCase.execute(projectId).then((response) => {
       if (ignore) return;
-      console.log(response)
       if (response.success) {
         setMembers(response.data ?? []);
         setErrorMessage(null);

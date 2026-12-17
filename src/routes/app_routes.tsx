@@ -18,7 +18,6 @@ import { EditProjectPage } from "../features/dashboard/presentation/pages/edit_p
 import { ForgetPasswordPage } from "../features/auth/presentation/page/forgetpassword_page";
 import { ResetPasswordPage } from "../features/auth/presentation/page/resetpassword_page";
 
-
 export const router = createBrowserRouter([
   {
     element: <AuthProvider />,
@@ -50,12 +49,10 @@ export const router = createBrowserRouter([
                 path: RoutesName.resetPassword,
                 element: <ResetPasswordPage />,
               },
-              
             ],
           },
         ],
       },
-
 
       {
         element: <ProtectedRoute />,
@@ -64,54 +61,49 @@ export const router = createBrowserRouter([
             element: <UserRouter />,
             children: [
               {
-                
-                  element: <LayoutPage />,
-                  children: [
-                    {
-                      path: RoutesName.projects,
-                      handle: { crumb: "Projects" },
-                      children: [
-                        {
-                          index: true,
-                          element: <ProjectPage />,
-                        },
-                        {
-                          path: RoutesName.addProject,
-                          element: <AddProjectPage />,
-                          handle: { crumb: "Add New Project" },
-                        },
-                        {
-                          path: RoutesName.epics,
-                          element: <EpicsPage />,
-                          handle: { crumb: "Epics" },
-                        },
-                        {
-                          path: RoutesName.tasks,
-                          element: <TasksPage />,
-                          handle: { crumb: "Tasks" },
-                        },
-                        {
-                          path: RoutesName.members,
-                          element: <MembersPage />,
-                          handle: { crumb: "Members" },
-                        },
-                        {
-                          path: RoutesName.editProject,
-                          element: <EditProjectPage />,
-                          handle: { crumb: "Edit Project" },
-                        },
-                      ],
-                    },
-                  ],
-                
+                element: <LayoutPage />,
+                children: [
+                  {
+                    path: RoutesName.projects,
+                    handle: { crumb: "Projects" },
+                    children: [
+                      {
+                        index: true,
+                        element: <ProjectPage />,
+                      },
+                      {
+                        path: RoutesName.addProject,
+                        element: <AddProjectPage />,
+                        handle: { crumb: "Add New Project" },
+                      },
+                      {
+                        path: RoutesName.epics,
+                        element: <EpicsPage />,
+                        handle: { crumb: "Epics" },
+                      },
+                      {
+                        path: RoutesName.tasks,
+                        element: <TasksPage />,
+                        handle: { crumb: "Tasks" },
+                      },
+                      {
+                        path: RoutesName.members,
+                        element: <MembersPage />,
+                        handle: { crumb: "Members" },
+                      },
+                      {
+                        path: RoutesName.editProject,
+                        element: <EditProjectPage />,
+                        handle: { crumb: "Edit Project" },
+                      },
+                    ],
+                  },
+                ],
               },
             ],
           },
         ],
       },
-      
     ],
-
   },
-  
 ]);

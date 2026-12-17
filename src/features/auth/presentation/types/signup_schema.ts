@@ -7,14 +7,20 @@ export const signupSchema = z
       .string()
       .trim()
       .min(3, { message: "Name must be at least 3 characters long" })
-      .max(50, { message: "Name must be at most 50 characters long" }).
-      regex(/^[a-zA-Z\s]+$/, { message: "Name must contain only letters and spaces" }),
+      .max(50, { message: "Name must be at most 50 characters long" })
+      .regex(/^[a-zA-Z\s]+$/, {
+        message: "Name must contain only letters and spaces",
+      }),
 
-    email:z.string().trim().min(1, { message: "Email is required" }).pipe(z.email({ message: "Invalid email address" })),
+    email: z
+      .string()
+      .trim()
+      .min(1, { message: "Email is required" })
+      .pipe(z.email({ message: "Invalid email address" })),
     jobTitle: z.string().optional(),
     password: z
       .string()
-      
+
       .refine((value) => passwordRules.every((rule) => rule.validate(value)), {
         message: "Password does not meet all the requirements",
       }),

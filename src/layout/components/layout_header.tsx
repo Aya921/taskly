@@ -37,7 +37,10 @@ export const LayoutHeader = ({ onMenuClick }: LayoutHeaderProps) => {
           </div>
         )}
 
-        <Avatar name={userData?.name || ""} className="h-[40px] w-[40px] bg-primary-default text-background-default text-label-large" />
+        <Avatar
+          name={userData?.name || ""}
+          className="h-[40px] w-[40px] bg-primary-default text-label-large text-background-default"
+        />
       </div>
     </header>
   );

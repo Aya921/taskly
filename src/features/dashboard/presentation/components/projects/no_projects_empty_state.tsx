@@ -1,15 +1,18 @@
 import NoProjectIcon from "../../../../../assets/images/noProject.svg?react";
 import { Button } from "../../../../../shared/components/button";
 
-
 type NoProjectsEmptyStateProps = {
   onClick: () => void;
   title: string;
   description: string;
   actionLabel: string;
 };
-export function NoProjectsEmptyState({ onClick, title, description, actionLabel }: NoProjectsEmptyStateProps) {
-
+export function NoProjectsEmptyState({
+  onClick,
+  title,
+  description,
+  actionLabel,
+}: NoProjectsEmptyStateProps) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-[43px] py-16">
       <NoProjectIcon className="size-[288px] shrink-0" />
@@ -27,7 +30,7 @@ export function NoProjectsEmptyState({ onClick, title, description, actionLabel 
         isValid={true}
         type="button"
         onClick={onClick}
-        className="rounded-[4px] bg-linear-to-r from-[#003D9B] to-[#0052CC] px-8 py-4 text-heading-h3-2 flex "
+        className="flex rounded-[4px] bg-linear-to-r from-[#003D9B] to-[#0052CC] px-8 py-4 text-heading-h3-2"
       >
         {actionLabel}
       </Button>

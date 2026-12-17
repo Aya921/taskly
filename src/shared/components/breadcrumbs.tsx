@@ -32,17 +32,17 @@ export function Breadcrumbs() {
     }
   }
 
-  const hasLink=(crumb:Crumb)=>{
-   if(crumb.to){
-    return (
-      <Link className="pr-2 text-palette-008" to={crumb.to}>
-        {crumb.label}
-      </Link>
-    )
-   }else{
-    return <span className="pr-2 text-palette-008">{crumb.label}</span>
-   }
-  }
+  const hasLink = (crumb: Crumb) => {
+    if (crumb.to) {
+      return (
+        <Link className="pr-2 text-palette-008" to={crumb.to}>
+          {crumb.label}
+        </Link>
+      );
+    } else {
+      return <span className="pr-2 text-palette-008">{crumb.label}</span>;
+    }
+  };
 
   return (
     <nav className="flex items-center gap-2 text-label-medium-2 uppercase">
@@ -51,7 +51,9 @@ export function Breadcrumbs() {
           {i > 0 && <span>{">"}</span>}
           {i === crumbs.length - 1 ? (
             <span className="text-primary-default">{m.label}</span>
-          ) : hasLink(m)}
+          ) : (
+            hasLink(m)
+          )}
         </span>
       ))}
     </nav>

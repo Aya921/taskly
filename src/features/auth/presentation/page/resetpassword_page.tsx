@@ -14,7 +14,7 @@ export function ResetPasswordPage() {
         descriptionClassName="mx-auto max-w-[320px] pb-8 pt-2 text-palette-001 lg:mx-0 lg:max-w-none lg:pb-6 lg:pt-2"
       />
 
-      <ResetPasswordForm  />
+      <ResetPasswordForm />
     </div>
   );
 }

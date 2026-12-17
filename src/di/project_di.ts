@@ -13,4 +13,6 @@ const projectRepoImp = new ProjectRepoImp(projectDataSourceImp);
 export const createProjectUseCase = new CreateProjectUseCase(projectRepoImp);
 export const getProjectsUseCase = new GetProjectsUseCase(projectRepoImp);
 export const updateProjectUseCase = new UpdateProjectUseCase(projectRepoImp);
-export const getProjectMembersUseCase = new GetProjectMembersUseCase(projectRepoImp);
+export const getProjectMembersUseCase = new GetProjectMembersUseCase(
+  projectRepoImp,
+);

@@ -9,14 +9,12 @@ import type { ResetPasswordRequestEntity } from "../../domain/entity/reset_passw
 import { RECOVERY_TOKEN_KEY } from "../../constants/recovery_token";
 import type { SignupRequestDTO } from "../dto/signup_request_dto";
 
-
 export class AuthService {
   async register(req: SignupRequestDTO) {
     return fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/signup`, {
       method: "POST",
       body: JSON.stringify(req),
       headers: createApiHeaders({
-       
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       }),
     });
@@ -38,15 +36,18 @@ export class AuthService {
   async forgetPassword(req: ForgetPasswordRequestEntity) {
     const redirectTo = encodeURIComponent(
       `${window.location.origin}/${RoutesName.resetPassword}`,
-    );  
-  
-    return fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/recover?redirect_to=${redirectTo}`, {
-      method: "POST",
-      body: JSON.stringify(req),
-      headers: createApiHeaders({
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-      }),
-    });
+    );
+
+    return fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/recover?redirect_to=${redirectTo}`,
+      {
+        method: "POST",
+        body: JSON.stringify(req),
+        headers: createApiHeaders({
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        }),
+      },
+    );
   }
 
   async resetPassword(req: ResetPasswordRequestEntity) {

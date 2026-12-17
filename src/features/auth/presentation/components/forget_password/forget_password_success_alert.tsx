@@ -8,12 +8,9 @@ type ForgetPasswordSuccessAlertProps = {
 };
 
 export function ForgetPasswordSuccessAlert({
-  
   secondsLeft,
   retryNumber,
 }: Readonly<ForgetPasswordSuccessAlertProps>) {
- 
-
   return (
     <div className="w-full rounded-[4px] bg-palette-054 p-4 backdrop-blur-[6px]">
       <div className="flex items-start gap-3">
@@ -28,7 +25,7 @@ export function ForgetPasswordSuccessAlert({
         <p className="text-caption text-palette-056">Didn't receive email?</p>
 
         <p className="gap-2 text-caption text-primary-default">
-        {secondsLeft>0&& `Resend in ${formatCountdown(secondsLeft)}`}
+          {secondsLeft > 0 && `Resend in ${formatCountdown(secondsLeft)}`}
           <span className="text-caption text-palette-056">
             {` (You have tried ${retryNumber} times of ${MAX_RETRY_NUMBER})`}
           </span>

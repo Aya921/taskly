@@ -15,11 +15,32 @@ export function MobileNavbar() {
 
   const mobileNavbarItems = projectId
     ? [
-        { Icon: EpicsIcon, label: "Epics", href: generatePath(baseUrl + RoutesName.epics, { projectId }) },
-        { Icon: TaskIcon, label: "Tasks", href: generatePath(baseUrl + RoutesName.tasks, { projectId }) },
-        { Icon: ProjectIcon, label: "Projects", href: RoutesName.projects, end: true },
-        { Icon: MemberIcon, label: "Members", href: generatePath(baseUrl + RoutesName.members, { projectId }) },
-        { Icon: DetailsIcon, label: "Details", href: generatePath(baseUrl + RoutesName.editProject, { projectId }) },
+        {
+          Icon: EpicsIcon,
+          label: "Epics",
+          href: generatePath(baseUrl + RoutesName.epics, { projectId }),
+        },
+        {
+          Icon: TaskIcon,
+          label: "Tasks",
+          href: generatePath(baseUrl + RoutesName.tasks, { projectId }),
+        },
+        {
+          Icon: ProjectIcon,
+          label: "Projects",
+          href: RoutesName.projects,
+          end: true,
+        },
+        {
+          Icon: MemberIcon,
+          label: "Members",
+          href: generatePath(baseUrl + RoutesName.members, { projectId }),
+        },
+        {
+          Icon: DetailsIcon,
+          label: "Details",
+          href: generatePath(baseUrl + RoutesName.editProject, { projectId }),
+        },
       ]
     : [];
 
@@ -28,9 +49,16 @@ export function MobileNavbar() {
       className={`fixed right-0 bottom-0 left-0 z-40 flex h-[80px] items-center ${projectId ? "justify-between" : "justify-center"} border-t border-palette-003 bg-palette-003 px-[28px]`}
     >
       {projectId ? (
-        mobileNavbarItems.map((item) => <MobileNavbarItem key={item.label} {...item} />)
+        mobileNavbarItems.map((item) => (
+          <MobileNavbarItem key={item.label} {...item} />
+        ))
       ) : (
-        <MobileNavbarItem Icon={ProjectIcon} label="Projects" href={RoutesName.projects} end={true} />
+        <MobileNavbarItem
+          Icon={ProjectIcon}
+          label="Projects"
+          href={RoutesName.projects}
+          end={true}
+        />
       )}
     </nav>
   );

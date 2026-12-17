@@ -8,11 +8,19 @@ type SidebarItemProps = {
   activePaths?: string[];
 };
 
-export const SidebarItem = ({ isCollapsed, icon, title, href, activePaths }: SidebarItemProps) => {
+export const SidebarItem = ({
+  isCollapsed,
+  icon,
+  title,
+  href,
+  activePaths,
+}: SidebarItemProps) => {
   const { pathname } = useLocation();
 
-  const customActive = activePaths?.some((path) => matchPath({ path, end: true }, pathname));
-  
+  const customActive = activePaths?.some((path) =>
+    matchPath({ path, end: true }, pathname),
+  );
+
   return (
     <div className="flex w-full flex-col">
       <div className="flex h-[40px] items-center rounded-[4px]">
@@ -21,11 +29,13 @@ export const SidebarItem = ({ isCollapsed, icon, title, href, activePaths }: Sid
           title={title}
           className={({ isActive }) => {
             const active = activePaths ? customActive : isActive;
-            return `flex h-full min-w-0 flex-1 items-center gap-[12px]  py-[10px] px-[12px]  ${active ? "bg-background-default" : ""}`;
+            return `flex h-full min-w-0 flex-1 items-center gap-[12px] px-[12px] py-[10px] ${active ? "bg-background-default" : ""}`;
           }}
         >
           {icon}
-          <p className={`truncate text-body-medium text-primary-default ${isCollapsed ? "hidden" : ""}`}>
+          <p
+            className={`truncate text-body-medium text-primary-default ${isCollapsed ? "hidden" : ""}`}
+          >
             {title}
           </p>
         </NavLink>

@@ -16,7 +16,7 @@ export function FormPageHeader({
         {title}
       </p>
       {subtitle && (
-        <p className="text-body-medium-2 text-palette-001 md:text-body-large md:text-pallette-012">
+        <p className="md:text-pallette-012 text-body-medium-2 text-palette-001 md:text-body-large">
           {subtitle}
         </p>
       )}

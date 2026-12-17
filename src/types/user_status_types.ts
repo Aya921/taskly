@@ -1,1 +1,2 @@
-export type UserStatusTypes = "authenticated" | "unauthenticated" | "loading" | "error";
+export type UserStatusTypes =
+  "authenticated" | "unauthenticated" | "loading" | "error";

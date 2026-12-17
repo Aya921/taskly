@@ -51,7 +51,6 @@ export class ProjectDataSourceImp implements IProjectDataSource {
       callback: () => this.projectService.getProjects(),
       fallbackError: "Get projects failed",
       mapSuccess: (data) => {
-        
         return (data as ProjectDTO[]).map(toProjectEntity);
       },
       requireBody: true,
@@ -70,4 +69,3 @@ export class ProjectDataSourceImp implements IProjectDataSource {
     });
   }
 }
-

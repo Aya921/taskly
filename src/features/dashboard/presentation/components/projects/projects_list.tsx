@@ -9,12 +9,18 @@ export function ProjectsList() {
   const navigate = useNavigate();
   return (
     <>
-      <HeaderWithBtn buttonClassName="text-label-large" title="Projects" subtitle="Manage and curate your projects" buttonDetails="Create New Project" buttonOnClick={() => navigate(RoutesName.addProject)} />
+      <HeaderWithBtn
+        buttonClassName="text-label-large"
+        title="Projects"
+        subtitle="Manage and curate your projects"
+        buttonDetails="Create New Project"
+        buttonOnClick={() => navigate(RoutesName.addProject)}
+      />
       <div className="flex h-full w-full flex-col justify-between gap-6">
         <ProjectsGrid />
         <Pagination />
       </div>
-     
+
       <CreateProjectFab />
     </>
   );

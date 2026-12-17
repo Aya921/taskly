@@ -247,7 +247,12 @@ layer(base);
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.7),
+    transparent
+  );
   animation: shimmer 1.5s infinite;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -258,6 +263,10 @@ layer(base);
 }
 
 @keyframes shimmer {
-  from { transform: translateX(-100%); } 
-  to { transform: translateX(100%); }   
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
 }

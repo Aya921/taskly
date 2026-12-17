@@ -16,4 +16,3 @@ export interface IProjectRepo {
     projectId: string,
   ): Promise<ApiResponse<ProjectMemberEntity[]>>;
 }
-

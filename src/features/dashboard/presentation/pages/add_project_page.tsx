@@ -19,7 +19,7 @@ export function AddProjectPage() {
 
     if (response.success) {
       toast.success("Project created successfully");
-       refetch();
+      refetch();
       void navigate(RoutesName.projects);
     } else {
       toast.error(
@@ -33,7 +33,10 @@ export function AddProjectPage() {
       <FormPageHeader title="Add Project" />
 
       <div className="mx-auto flex w-full max-w-[512px] flex-col pt-8 md:max-w-[672px] md:rounded-lg md:border md:border-palette-021 md:bg-background-default md:pt-0 md:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-        <ProjectFormLayout onSubmitButtonClick={onSubmitButtonClick} submitButtonText="Create Project" />
+        <ProjectFormLayout
+          onSubmitButtonClick={onSubmitButtonClick}
+          submitButtonText="Create Project"
+        />
         <FormProTip />
       </div>
     </div>

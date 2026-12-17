@@ -14,7 +14,9 @@ export function BackToLoginLink() {
     >
       <ArrowBackSm className="lg:hidden" aria-hidden />
       <ArrowBack className="hidden lg:block" aria-hidden />
-      <span className="text-body-medium text-primary-default">Back to log in</span>
+      <span className="text-body-medium text-primary-default">
+        Back to log in
+      </span>
     </button>
   );
 }

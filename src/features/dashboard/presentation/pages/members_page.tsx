@@ -1,4 +1,3 @@
-
 import { ErrorMessage } from "../../../../shared/components/error_boundary/error_message";
 import { Members } from "../components/members/members";
 import { MembersLoadingSkeleton } from "../components/members/members_loading_skeleton";
@@ -6,8 +5,8 @@ import { NoProjectsEmptyState } from "../components/projects/no_projects_empty_s
 import { useProjectMembers } from "../hooks/use_project_members";
 
 export function MembersPage() {
-
-  const { members,isLoading, errorMessage, refetch, hasMembers } = useProjectMembers();
+  const { members, isLoading, errorMessage, refetch, hasMembers } =
+    useProjectMembers();
 
   if (isLoading) {
     return <MembersLoadingSkeleton />;
@@ -24,10 +23,9 @@ export function MembersPage() {
     );
   }
 
-
-  
-  
-  return hasMembers ? <Members members={members} /> : (
+  return hasMembers ? (
+    <Members members={members} />
+  ) : (
     <NoProjectsEmptyState
       onClick={refetch}
       title="No Members"

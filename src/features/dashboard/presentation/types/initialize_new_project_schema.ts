@@ -12,4 +12,6 @@ export const initializeNewProjectSchema = z.object({
     .optional(),
 });
 
-export type TInitializeNewProjectSchema = z.infer<typeof initializeNewProjectSchema>;
+export type TInitializeNewProjectSchema = z.infer<
+  typeof initializeNewProjectSchema
+>;

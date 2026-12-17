@@ -14,7 +14,7 @@ export function FormActions({
 }: Readonly<FormActionsProps>) {
   const navigate = useNavigate();
   return (
-    <div className="flex flex-col gap-4 pt-4 md:flex-row md:items-center md:gap-0 justify-between ">
+    <div className="flex flex-col justify-between gap-4 pt-4 md:flex-row md:items-center md:gap-0">
       <Button
         isValid={true}
         onClick={() => {
@@ -25,7 +25,7 @@ export function FormActions({
       >
         Back
       </Button>
-    
+
       <Button
         isValid={isValid}
         loading={isSubmitting}

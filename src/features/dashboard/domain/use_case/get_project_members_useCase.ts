@@ -12,7 +12,9 @@ export class GetProjectMembersUseCase implements UseCase<
     this.projectRepo = projectRepo;
   }
 
-  async execute(projectId: string): Promise<ApiResponse<ProjectMemberEntity[]>> {
+  async execute(
+    projectId: string,
+  ): Promise<ApiResponse<ProjectMemberEntity[]>> {
     return this.projectRepo.getProjectMembers(projectId);
   }
 }

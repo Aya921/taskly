@@ -16,7 +16,7 @@ export function LoginForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid ,isSubmitting},
+    formState: { errors, isValid, isSubmitting },
   } = useForm<TLoginSchema>({
     resolver: zodResolver(loginSchema),
     mode: "onChange",
@@ -27,15 +27,15 @@ export function LoginForm() {
   });
 
   const submitForm: SubmitHandler<TLoginSchema> = async (data) => {
-  
-    try { 
+    try {
       const response = await loginUseCase.execute(data);
-  
+
       if (response.success) {
-       await handleSetLoginResponse(response.data ?? null, rememberMe);
+        await handleSetLoginResponse(response.data ?? null, rememberMe);
       } else {
         toast.error(
-          response.error ?? "Something went wrong while logging in. Please try again later.",
+          response.error ??
+            "Something went wrong while logging in. Please try again later.",
         );
       }
     } catch {
@@ -81,7 +81,7 @@ export function LoginForm() {
         <button
           onClick={() => void navigate(RoutesName.forgetPassword)}
           type="button"
-          className="cursor-pointer text-body-medium-3 text-primary-default "
+          className="cursor-pointer text-body-medium-3 text-primary-default"
         >
           Forgot Password?
         </button>
@@ -93,7 +93,6 @@ export function LoginForm() {
 
         type="submit"
         loading={isSubmitting}
-      
       >
         Login
       </Button>
