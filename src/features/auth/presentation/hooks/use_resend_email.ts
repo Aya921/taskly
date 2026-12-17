@@ -3,14 +3,15 @@ import { forgetPasswordUseCase } from "../../../../di/auth_di";
 import { toast } from "sonner";
 import { useCountdown } from "./use_countdown";
 
-
-const RESEND_SECONDS = 1 * 60; 
+// 5 minutes
+const RESEND_SECONDS = 5*60; 
 
 
 export function useResendEmail() {
 
 
   const { secondsLeft, start } = useCountdown();
+  const [retryNumber, setRetryNumber] = useState(0);
 
 
     const[submittedEmail, setSubmittedEmail] = useState<string | null>(null);
@@ -34,10 +35,11 @@ export function useResendEmail() {
          
           setSubmittedEmail(submittedEmail);
           start(RESEND_SECONDS);
+          setRetryNumber((prev) => prev + 1);
         } catch {
           toast.error("We couldn't resend the reset link. Please try again.");
         }
       };
 
-      return { handleResend,submittedEmail,secondsLeft };
+      return { handleResend,submittedEmail,secondsLeft,retryNumber };
 }

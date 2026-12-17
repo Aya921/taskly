@@ -12,11 +12,11 @@ import { BackToLoginLink } from "./back_to_login_link";
 type ForgetPasswordFormProps = {
   handleResendEmail: (email: string) => Promise<void>;
   secondsLeft: number;
- // submittedEmail: string | null;
+  retryNumbers: number;
 };
 export function ForgetPasswordForm({
   handleResendEmail,
-  //submittedEmail,
+  retryNumbers,
   secondsLeft,
 }: Readonly<ForgetPasswordFormProps>) {
  
@@ -58,7 +58,7 @@ export function ForgetPasswordForm({
       />
 
       <Button
-        isValid={isValid&&secondsLeft===0}
+        isValid={isValid&&secondsLeft===0&&retryNumbers<3}
         type="submit"
         loading={isSubmitting}
         className="h-auto w-full rounded-[2px] bg-linear-to-br from-[#003D9B] to-[#0052CC] py-3.5 text-label-medium shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] lg:h-12 lg:rounded-[4px] lg:bg-linear-to-b lg:py-0 lg:text-label-large"

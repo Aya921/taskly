@@ -7,7 +7,7 @@ export function ForgetPasswordPage() {
 
 
 
-  const { handleResend,submittedEmail,secondsLeft } = useResendEmail();
+  const { handleResend,submittedEmail,secondsLeft,retryNumber } = useResendEmail();
 
   return (
     <>
@@ -20,12 +20,12 @@ export function ForgetPasswordPage() {
           descriptionClassName="mx-auto max-w-[278px] pb-8 pt-2 text-palette-001 lg:mx-0 lg:max-w-none lg:pb-0 lg:pt-[7px]"
         />
 
-        <ForgetPasswordForm handleResendEmail={handleResend}  secondsLeft={secondsLeft} />
+        <ForgetPasswordForm handleResendEmail={handleResend} retryNumbers={retryNumber}  secondsLeft={secondsLeft} />
       </div>
 
       {submittedEmail && (
         <div className="w-full lg:border-t lg:border-palette-040">
-          <ForgetPasswordSuccessAlert onResend={() => void handleResend(submittedEmail)} secondsLeft={secondsLeft} />
+          <ForgetPasswordSuccessAlert retryNumber={retryNumber} secondsLeft={secondsLeft} />
         </div>
       )}
     </>
