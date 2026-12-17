@@ -32,5 +32,14 @@ export class ProjectService {
       },
     );
   }
-}
 
+  async getProjectMembers(projectId: string) {
+    
+    return fetchRequestWrapper(
+      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/project_members?project_id=eq.${encodeURIComponent(projectId)}`,
+      {
+        method: "GET",
+      },
+    );
+  }
+}

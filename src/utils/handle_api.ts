@@ -52,8 +52,8 @@ export async function executeRequest<T>({
       return failure("Invalid response body", response.status);
     }
     try {
-      
       return { success: true, data: mapSuccess(data) };
+
     } catch {
       return failure("Unexpected response format", response.status);
     }

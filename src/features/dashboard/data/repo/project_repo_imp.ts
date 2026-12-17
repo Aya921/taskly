@@ -2,6 +2,7 @@ import type { ApiResponse } from "../../../../types/api_response";
 import type { CreateProjectRequestEntity } from "../../domain/entity/create_project_request_entity";
 import type { UpdateProjectRequestEntity } from "../../domain/entity/update_project_request_entity";
 import type { ProjectEntity } from "../../domain/entity/project_entity";
+import type { ProjectMemberEntity } from "../../domain/entity/project_member_entity";
 import type { IProjectRepo } from "../../domain/repo/project_repo";
 import type { IProjectDataSource } from "../data_source/project_data_source";
 
@@ -25,6 +26,12 @@ export class ProjectRepoImp implements IProjectRepo {
 
   getProjects(): Promise<ApiResponse<ProjectEntity[]>> {
     return this.projectDataSource.getProjects();
+  }
+
+  getProjectMembers(
+    projectId: string,
+  ): Promise<ApiResponse<ProjectMemberEntity[]>> {
+    return this.projectDataSource.getProjectMembers(projectId);
   }
 }
 
