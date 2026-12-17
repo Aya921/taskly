@@ -36,9 +36,10 @@ export class ProjectService {
   async getProjectMembers(projectId: string) {
     
     return fetchRequestWrapper(
-      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/project_members?project_id=eq.${encodeURIComponent(projectId)}`,
+      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/get_project_members`,
       {
-        method: "GET",
+        method: "POST",
+        body: JSON.stringify({ p_project_id: projectId }),
       },
     );
   }

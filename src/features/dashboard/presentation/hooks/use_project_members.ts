@@ -12,12 +12,13 @@ export const useProjectMembers = () => {
  
 
   useEffect(() => {
+    console.log(projectId)
     if (!projectId) return;
 
     let ignore = false;
     void getProjectMembersUseCase.execute(projectId).then((response) => {
       if (ignore) return;
-
+      console.log(response)
       if (response.success) {
         setMembers(response.data ?? []);
         setErrorMessage(null);
