@@ -64,25 +64,25 @@ Add one [Jam.dev](https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbn
 
 **Build & stability**
 
-- [x] Production build completes successfully.
-- [ ] No known runtime errors.
-- [ ] No unexpected browser console errors or warnings.
+- [✔️] Production build completes successfully.
+- [ ✔️] No known runtime errors.
+- [ ✔️] No unexpected browser console errors or warnings.
 
 **Code cleanliness & security**
 
-- [ ] No temporary hardcoded/mock data unless explicitly required by the task.
-- [x] No unnecessary `console.log` or debugging statements.
-- [ ] No commented-out or dead code.
-- [ ] No temporary files or unused assets.
-- [ ] No exposed secrets, API keys, tokens, or credentials.
+- [ ✔️] No temporary hardcoded/mock data unless explicitly required by the task.
+- [✔️] No unnecessary `console.log` or debugging statements.
+- [ ✔️] No commented-out or dead code.
+- [ ✔️] No temporary files or unused assets.
+- [ ✔️] No exposed secrets, API keys, tokens, or credentials.
 
 **Git & PR**
 
-- [ ] All weekly tasks are included in this PR.
-- [ ] No unrelated changes are included.
-- [ ] Commit messages are meaningful.
-- [ ] I reviewed the complete diff before requesting review.
-- [ ] No merge conflicts remain with the target branch.
+- [ ✔️] All weekly tasks are included in this PR.
+- [ ✔️] No unrelated changes are included.
+- [✔️ ] Commit messages are meaningful.
+- [ ✔️] I reviewed the complete diff before requesting review.
+- [ ✔️] No merge conflicts remain with the target branch.
 
 ### 7. Challenges, Questions & Mentor Feedback
 
