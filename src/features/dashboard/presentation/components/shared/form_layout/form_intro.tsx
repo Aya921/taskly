@@ -1,4 +1,4 @@
-import AddProjectIcon from "../../../../../assets/images/addProject.svg?react";
+import AddProjectIcon from "../../../../../../assets/images/addProject.svg?react";
 
 type FormIntroProps = {
   title: string;

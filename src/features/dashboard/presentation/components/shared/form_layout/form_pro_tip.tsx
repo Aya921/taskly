@@ -1,4 +1,4 @@
-import Tip from "../../../../../assets/images/tip.svg?react";
+import Tip from "../../../../../../assets/images/tip.svg?react";
 
 export function FormProTip() {
   return (

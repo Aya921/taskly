@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { Button } from "../../../../../shared/components/button";
+import { Button } from "../../../../../../shared/components/button";
 
 type FormActionsProps = {
   isValid: boolean;

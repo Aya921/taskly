@@ -1,14 +1,14 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { InputField } from "../../../../../shared/components/input_field";
-import { TextAreaField } from "../../../../../shared/components/text_area_field";
+import { InputField } from "../../../../../../shared/components/input_field";
+import { TextAreaField } from "../../../../../../shared/components/text_area_field";
 import {
   initializeNewProjectSchema,
   type TInitializeNewProjectSchema,
-} from "../../types/initialize_new_project_schema";
-import { FormIntro } from "./form_intro";
-import type { ProjectEntity } from "../../../domain/entity/project_entity";
+} from "../../../types/initialize_new_project_schema";
+import type { ProjectEntity } from "../../../../domain/entity/project_entity";
 import { FormActions } from "./form_actions";
+import { FormIntro } from "./form_intro";
 
 type ProjectFormLayoutProps = {
   project?: ProjectEntity;

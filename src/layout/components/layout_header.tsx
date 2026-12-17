@@ -2,7 +2,7 @@ import MenuIcon from "../../assets/images/menu.svg?react";
 
 import { useAuth } from "../../hooks/use_auth";
 import { useResponsive } from "../../hooks/use_responsive";
-import { getInitialLetter } from "../../utils/get_initial_letter";
+import { Avatar } from "../../shared/components/states/avatar";
 
 type LayoutHeaderProps = {
   onMenuClick?: () => void;
@@ -37,9 +37,7 @@ export const LayoutHeader = ({ onMenuClick }: LayoutHeaderProps) => {
           </div>
         )}
 
-        <div className="flex h-[40px] w-[40px] items-center justify-center rounded-[8px] bg-primary-default text-label-large text-background-default">
-          {getInitialLetter(userData?.name || "")}
-        </div>
+        <Avatar name={userData?.name || ""} className="h-[40px] w-[40px] bg-primary-default text-background-default text-label-large" />
       </div>
     </header>
   );

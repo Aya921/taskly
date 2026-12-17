@@ -1,11 +1,11 @@
 import { toast } from "sonner";
 import { createProjectUseCase } from "../../../../di/project_di";
-import { FormProTip } from "../components/form_layout/form_pro_tip";
+import { FormProTip } from "../components/shared/form_layout/form_pro_tip";
 import type { TInitializeNewProjectSchema } from "../types/initialize_new_project_schema";
 import { useProjects } from "../hooks/use_projects";
 import { useNavigate } from "react-router";
 import { RoutesName } from "../../../../routes/routes_name";
-import { ProjectFormLayout } from "../components/form_layout/form_layout";
+import { ProjectFormLayout } from "../components/shared/form_layout/form_layout";
 import { FormPageHeader } from "../components/projects/project_page_header";
 
 export function AddProjectPage() {

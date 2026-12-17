@@ -7,8 +7,8 @@ import { useEditProject } from "../hooks/use_edit_project";
 import type { TInitializeNewProjectSchema } from "../types/initialize_new_project_schema";
 import { LoadingState } from "../../../../shared/components/states/loading_state";
 import { ErrorMessage } from "../../../../shared/components/error_boundary/error_message";
-import { ProjectFormLayout } from "../components/form_layout/form_layout";
-import { FormProTip } from "../components/form_layout/form_pro_tip";
+import { ProjectFormLayout } from "../components/shared/form_layout/form_layout";
+import { FormProTip } from "../components/shared/form_layout/form_pro_tip";
 import { FormPageHeader } from "../components/projects/project_page_header";
 
 export function EditProjectPage() {
