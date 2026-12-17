@@ -1,12 +1,12 @@
 import { toast } from "sonner";
 import { createProjectUseCase } from "../../../../di/project_di";
-import { AddProjectForm } from "../components/add_project/add_project_form";
-import { ProjectProTip } from "../components/add_project/project_pro_tip";
-import { ProjectPageHeader } from "../components/projects/project_page_header";
+import { FormProTip } from "../components/form_layout/form_pro_tip";
 import type { TInitializeNewProjectSchema } from "../types/initialize_new_project_schema";
 import { useProjects } from "../hooks/use_projects";
 import { useNavigate } from "react-router";
 import { RoutesName } from "../../../../routes/routes_name";
+import { ProjectFormLayout } from "../components/form_layout/form_layout";
+import { FormPageHeader } from "../components/projects/project_page_header";
 
 export function AddProjectPage() {
   const { refetch } = useProjects();
@@ -30,11 +30,11 @@ export function AddProjectPage() {
   };
   return (
     <div className="flex flex-col px-6 md:gap-11 md:px-0">
-      <ProjectPageHeader title="Add Project" />
+      <FormPageHeader title="Add Project" />
 
       <div className="mx-auto flex w-full max-w-[512px] flex-col pt-8 md:max-w-[672px] md:rounded-lg md:border md:border-palette-021 md:bg-background-default md:pt-0 md:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-        <AddProjectForm onSubmitButtonClick={onSubmitButtonClick} submitButtonText="Create Project" />
-        <ProjectProTip />
+        <ProjectFormLayout onSubmitButtonClick={onSubmitButtonClick} submitButtonText="Create Project" />
+        <FormProTip />
       </div>
     </div>
   );

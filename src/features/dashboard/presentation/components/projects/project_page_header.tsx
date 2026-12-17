@@ -1,14 +1,14 @@
 import { Breadcrumbs } from "../../../../../shared/components/breadcrumbs";
 
-interface ProjectPageHeaderProps {
+interface FormPageHeaderProps {
   title: string;
   subtitle?: string;
 }
 
-export function ProjectPageHeader({
+export function FormPageHeader({
   title,
   subtitle,
-}: ProjectPageHeaderProps) {
+}: Readonly<FormPageHeaderProps>) {
   return (
     <div className="flex flex-col gap-1 md:gap-4">
       <Breadcrumbs />

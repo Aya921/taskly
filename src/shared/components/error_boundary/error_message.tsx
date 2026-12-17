@@ -3,7 +3,7 @@ import { Button } from "../button";
 
 type ErrorMessageProps = {
   error?: Error | null;
-  onClick: () => void;
+  onClick?: () => void;
   title?: string;
   description?: string;
   actionLabel?: string;

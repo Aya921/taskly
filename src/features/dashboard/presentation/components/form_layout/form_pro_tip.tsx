@@ -1,6 +1,6 @@
 import Tip from "../../../../../assets/images/tip.svg?react";
 
-export function ProjectProTip() {
+export function FormProTip() {
   return (
     <>
       <div className="pt-12 md:hidden">

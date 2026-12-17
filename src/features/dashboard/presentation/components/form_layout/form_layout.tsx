@@ -6,17 +6,23 @@ import {
   initializeNewProjectSchema,
   type TInitializeNewProjectSchema,
 } from "../../types/initialize_new_project_schema";
-import { AddProjectActions } from "./add_project_actions";
-import { AddProjectIntro } from "./add_project_intro";
+import { FormIntro } from "./form_intro";
 import type { ProjectEntity } from "../../../domain/entity/project_entity";
+import { FormActions } from "./form_actions";
 
-type AddProjectFormProps = {
+type ProjectFormLayoutProps = {
   project?: ProjectEntity;
-  onSubmitButtonClick: (data: TInitializeNewProjectSchema) => void | Promise<void>;
+  onSubmitButtonClick: (
+    data: TInitializeNewProjectSchema,
+  ) => void | Promise<void>;
   submitButtonText: string;
 };
 
-export function AddProjectForm({ project, onSubmitButtonClick, submitButtonText }: Readonly<AddProjectFormProps>) {
+export function ProjectFormLayout({
+  project,
+  onSubmitButtonClick,
+  submitButtonText,
+}: Readonly<ProjectFormLayoutProps>) {
   const {
     register,
     handleSubmit,
@@ -30,7 +36,7 @@ export function AddProjectForm({ project, onSubmitButtonClick, submitButtonText 
     },
     mode: "onChange",
   });
- // const { refetch } = useProjects();
+  // const { refetch } = useProjects();
 
   const onSubmit: SubmitHandler<TInitializeNewProjectSchema> = async (data) => {
     await onSubmitButtonClick(data);
@@ -38,7 +44,7 @@ export function AddProjectForm({ project, onSubmitButtonClick, submitButtonText 
 
   return (
     <div className="flex flex-col gap-0 px-0 pb-0 md:gap-8 md:px-8 md:pt-8 md:pb-12">
-      <AddProjectIntro title={project ? "Edit Project" : "Add Project"} />
+      <FormIntro title={project ? "Edit Project" : "Add Project"} />
 
       <form
         className="flex w-full flex-col gap-6 md:gap-8"
@@ -62,9 +68,12 @@ export function AddProjectForm({ project, onSubmitButtonClick, submitButtonText 
           register={register("description")}
           control={control}
         />
-        <AddProjectActions isValid={isValid} isSubmitting={isSubmitting} submitButtonText={submitButtonText} />
+        <FormActions
+          isValid={isValid}
+          isSubmitting={isSubmitting}
+          submitButtonText={submitButtonText}
+        />
       </form>
     </div>
   );
 }
-

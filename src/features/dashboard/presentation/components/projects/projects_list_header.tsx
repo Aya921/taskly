@@ -1,14 +1,14 @@
 import { useNavigate } from "react-router";
 import { Button } from "../../../../../shared/components/button";
 import { RoutesName } from "../../../../../routes/routes_name";
-import { ProjectPageHeader } from "./project_page_header";
+import { FormPageHeader } from "./project_page_header";
 
 export function ProjectsListHeader() {
   const navigate = useNavigate();
 
   return (
     <div className="flex items-end justify-between gap-4">
-      <ProjectPageHeader
+      <FormPageHeader
         title="Projects"
         subtitle="Manage and curate your projects"
       />

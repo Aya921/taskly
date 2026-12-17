@@ -1,13 +1,13 @@
 import AddProjectIcon from "../../../../../assets/images/addProject.svg?react";
 
-type AddProjectIntroProps = {
+type FormIntroProps = {
   title: string;
  
 };
 
-export function AddProjectIntro({ title }: Readonly<AddProjectIntroProps>) {
+export function FormIntro({ title }: Readonly<FormIntroProps>) {
   return (
-    <div className="flex flex-col gap-1 pb-8 md:flex-row md:items-start md:gap-4 md:py-8 md:pb-8">
+    <div className=" flex flex-col gap-1 pb-8  md:flex-row md:items-start ">
       <div className="hidden items-center justify-center rounded-[4px] bg-palette-029 p-3 md:flex">
         <AddProjectIcon />
       </div>
