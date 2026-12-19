@@ -15,7 +15,7 @@ export const SidebarLogo = ({
   return (
     <div className="flex items-center justify-between pb-[36px]">
       <button
-        className={`rounded-[4px] p-2 flex h-[40px] items-center gap-[12px]`}
+        className={`flex h-[40px] items-center gap-[12px] rounded-[4px] p-2`}
       >
         <LogoIcon className="h-[20px] w-[18px]" />
         <p

@@ -10,7 +10,7 @@ export type TAuthContext = {
   handleSetLoginResponse: (
     loginResponse: LoginResponseEntity | null,
     rememberMe: boolean,
-  ) =>  Promise<void>;
+  ) => Promise<void>;
 
   logout: () => void;
 };

@@ -15,6 +15,8 @@ import { EpicsPage } from "../features/dashboard/presentation/pages/epics_page";
 import { TasksPage } from "../features/dashboard/presentation/pages/task_page";
 import { MembersPage } from "../features/dashboard/presentation/pages/members_page";
 import { EditProjectPage } from "../features/dashboard/presentation/pages/edit_page";
+import { ForgetPasswordPage } from "../features/auth/presentation/page/forgetpassword_page";
+import { ResetPasswordPage } from "../features/auth/presentation/page/resetpassword_page";
 
 export const router = createBrowserRouter([
   {
@@ -39,6 +41,14 @@ export const router = createBrowserRouter([
                 path: RoutesName.login,
                 element: <LoginPage />,
               },
+              {
+                path: RoutesName.forgetPassword,
+                element: <ForgetPasswordPage />,
+              },
+              {
+                path: RoutesName.resetPassword,
+                element: <ResetPasswordPage />,
+              },
             ],
           },
         ],
@@ -51,46 +61,44 @@ export const router = createBrowserRouter([
             element: <UserRouter />,
             children: [
               {
-                
-                  element: <LayoutPage />,
-                  children: [
-                    {
-                      path: RoutesName.projects,
-                      handle: { crumb: "Projects" },
-                      children: [
-                        {
-                          index: true,
-                          element: <ProjectPage />,
-                        },
-                        {
-                          path: RoutesName.addProject,
-                          element: <AddProjectPage />,
-                          handle: { crumb: "Add New Project" },
-                        },
-                        {
-                          path: RoutesName.epics,
-                          element: <EpicsPage />,
-                          handle: { crumb: "Epics" },
-                        },
-                        {
-                          path: RoutesName.tasks,
-                          element: <TasksPage />,
-                          handle: { crumb: "Tasks" },
-                        },
-                        {
-                          path: RoutesName.members,
-                          element: <MembersPage />,
-                          handle: { crumb: "Members" },
-                        },
-                        {
-                          path: RoutesName.editProject,
-                          element: <EditProjectPage />,
-                          handle: { crumb: "Edit Project" },
-                        },
-                      ],
-                    },
-                  ],
-                
+                element: <LayoutPage />,
+                children: [
+                  {
+                    path: RoutesName.projects,
+                    handle: { crumb: "Projects" },
+                    children: [
+                      {
+                        index: true,
+                        element: <ProjectPage />,
+                      },
+                      {
+                        path: RoutesName.addProject,
+                        element: <AddProjectPage />,
+                        handle: { crumb: "Add New Project" },
+                      },
+                      {
+                        path: RoutesName.epics,
+                        element: <EpicsPage />,
+                        handle: { crumb: "Epics" },
+                      },
+                      {
+                        path: RoutesName.tasks,
+                        element: <TasksPage />,
+                        handle: { crumb: "Tasks" },
+                      },
+                      {
+                        path: RoutesName.members,
+                        element: <MembersPage />,
+                        handle: { crumb: "Members" },
+                      },
+                      {
+                        path: RoutesName.editProject,
+                        element: <EditProjectPage />,
+                        handle: { crumb: "Edit Project" },
+                      },
+                    ],
+                  },
+                ],
               },
             ],
           },

@@ -2,7 +2,11 @@ import {
   createApiHeaders,
   fetchRequestWrapper,
 } from "../../../../data/fetch_request_wrapper";
+import { RoutesName } from "../../../../routes/routes_name";
+import type { ForgetPasswordRequestEntity } from "../../domain/entity/forget_password_request_entity";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
+import type { ResetPasswordRequestEntity } from "../../domain/entity/reset_password_request_entity";
+import { RECOVERY_TOKEN_KEY } from "../../constants/recovery_token";
 import type { SignupRequestDTO } from "../dto/signup_request_dto";
 
 export class AuthService {
@@ -11,7 +15,6 @@ export class AuthService {
       method: "POST",
       body: JSON.stringify(req),
       headers: createApiHeaders({
-       
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       }),
     });
@@ -28,6 +31,35 @@ export class AuthService {
         }),
       },
     );
+  }
+
+  async forgetPassword(req: ForgetPasswordRequestEntity) {
+    const redirectTo = encodeURIComponent(
+      `${window.location.origin}/${RoutesName.resetPassword}`,
+    );
+
+    return fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/recover?redirect_to=${redirectTo}`,
+      {
+        method: "POST",
+        body: JSON.stringify(req),
+        headers: createApiHeaders({
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        }),
+      },
+    );
+  }
+
+  async resetPassword(req: ResetPasswordRequestEntity) {
+    const accessToken = sessionStorage.getItem(RECOVERY_TOKEN_KEY);
+
+    return fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/user`, {
+      method: "PUT",
+      body: JSON.stringify({ password: req.password }),
+      headers: createApiHeaders({
+        Authorization: `Bearer ${accessToken}`,
+      }),
+    });
   }
 
   async refresh(refreshToken: string) {

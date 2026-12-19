@@ -41,7 +41,12 @@ export function ProtectedRoute() {
     void refreshTokenHandler();
   }, [isChecking]);
 
-  if (isChecking) return <div><LoadingState/></div>;
+  if (isChecking)
+    return (
+      <div>
+        <LoadingState />
+      </div>
+    );
   if (!getToken()) {
     return (
       <Navigate to={RoutesName.login} replace state={{ from: location }} />

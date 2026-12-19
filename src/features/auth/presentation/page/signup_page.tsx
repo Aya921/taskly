@@ -22,7 +22,12 @@ export function SignupPage() {
 
       <p className="pt-6 text-center text-body-medium-2 md:pt-8 lg:pt-[48px]">
         {"Already have account? "}
-        <button onClick={() => void navigate(RoutesName.login)} className="cursor-pointer text-label-medium">{"Login"}</button>
+        <button
+          onClick={() => void navigate(RoutesName.login)}
+          className="cursor-pointer text-label-medium"
+        >
+          {"Login"}
+        </button>
       </p>
     </>
   );

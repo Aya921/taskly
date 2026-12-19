@@ -7,15 +7,16 @@ import { toast } from "sonner";
 import { loginSchema, type TLoginSchema } from "../../types/login_schema";
 import { loginUseCase } from "../../../../../di/auth_di";
 import { useAuth } from "../../../../../hooks/use_auth";
+import { useNavigate } from "react-router";
+import { RoutesName } from "../../../../../routes/routes_name";
 export function LoginForm() {
-  
-  
+  const navigate = useNavigate();
   const [rememberMe, setRememberMe] = useState<boolean>(false);
   const { handleSetLoginResponse } = useAuth();
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid ,isSubmitting},
+    formState: { errors, isValid, isSubmitting },
   } = useForm<TLoginSchema>({
     resolver: zodResolver(loginSchema),
     mode: "onChange",
@@ -26,15 +27,15 @@ export function LoginForm() {
   });
 
   const submitForm: SubmitHandler<TLoginSchema> = async (data) => {
-  
-    try { 
+    try {
       const response = await loginUseCase.execute(data);
-  
+
       if (response.success) {
-       await handleSetLoginResponse(response.data ?? null, rememberMe);
+        await handleSetLoginResponse(response.data ?? null, rememberMe);
       } else {
         toast.error(
-          response.error ?? "Something went wrong while logging in. Please try again later.",
+          response.error ??
+            "Something went wrong while logging in. Please try again later.",
         );
       }
     } catch {
@@ -78,11 +79,9 @@ export function LoginForm() {
         </div>
         {/* forget password */}
         <button
-        onClick={() => {
-          // will navigate to the forgot password page
-        }}
+          onClick={() => void navigate(RoutesName.forgetPassword)}
           type="button"
-          className="cursor-pointer text-body-medium-3 text-primary-default "
+          className="cursor-pointer text-body-medium-3 text-primary-default"
         >
           Forgot Password?
         </button>
@@ -94,7 +93,6 @@ export function LoginForm() {
 
         type="submit"
         loading={isSubmitting}
-      
       >
         Login
       </Button>

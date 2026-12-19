@@ -5,6 +5,8 @@ import type { ApiResponse } from "../../../../types/api_response";
 import type { LoginRequestEntity } from "../../domain/entity/login_request_entity";
 import type { LoginResponseEntity } from "../../domain/entity/login_response";
 import type { UserEntity } from "../../domain/entity/user_entity";
+import type { ForgetPasswordRequestEntity } from "../../domain/entity/forget_password_request_entity";
+import type { ResetPasswordRequestEntity } from "../../domain/entity/reset_password_request_entity";
 export class AuthRepoImp implements IAuthRepo {
   private readonly authDataSource: IAuthDataSource;
   constructor(authDataSource: IAuthDataSource) {
@@ -17,6 +19,16 @@ export class AuthRepoImp implements IAuthRepo {
     request: LoginRequestEntity,
   ): Promise<ApiResponse<LoginResponseEntity>> {
     return this.authDataSource.login(request);
+  }
+  forgetPassword(
+    request: ForgetPasswordRequestEntity,
+  ): Promise<ApiResponse<void>> {
+    return this.authDataSource.forgetPassword(request);
+  }
+  resetPassword(
+    request: ResetPasswordRequestEntity,
+  ): Promise<ApiResponse<void>> {
+    return this.authDataSource.resetPassword(request);
   }
   refresh(refreshToken: string): Promise<ApiResponse<LoginResponseEntity>> {
     return this.authDataSource.refresh(refreshToken);

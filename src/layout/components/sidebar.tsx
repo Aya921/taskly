@@ -22,26 +22,31 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
   const [openSubItems, setOpenSubItems] = useState(true);
 
-
   const handleOpenSubItems = () => {
     setOpenSubItems((prev) => !prev);
-  }
+  };
 
   const { logout } = useAuth();
 
   const handleLogout = async () => {
     const toastId = toast.loading("Logging out...");
-  
+
     try {
       const response = await logoutUseCase.execute();
-  
+
       if (response.success) {
         toast.success("Logged out successfully", { id: toastId });
       } else {
-        toast.warning("You're signed out on this device, but we couldn't end the session on the server.", { id: toastId });
+        toast.warning(
+          "You're signed out on this device, but we couldn't end the session on the server.",
+          { id: toastId },
+        );
       }
     } catch {
-      toast.warning("You're signed out on this device, but we couldn't end the session on the server.", { id: toastId });
+      toast.warning(
+        "You're signed out on this device, but we couldn't end the session on the server.",
+        { id: toastId },
+      );
     } finally {
       logout();
     }
@@ -58,7 +63,7 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
         isMobile={isMobile}
       />
 
-      <div className="flex flex-grow flex-col justify-between gap-[14px] ">
+      <div className="flex flex-grow flex-col justify-between gap-[14px]">
         <div>
           <SidebarItem
             isCollapsed={isCollapsed}
@@ -75,12 +80,15 @@ export function Sidebar({ onClose, isMobile }: Readonly<SidebarProps>) {
             icon={<StatisticsIcon className="h-[16px] w-[20px]" />}
             title="My Statistics"
             href={"/"}
-           
           />
 
           {/* subitems */}
 
-          <Subitems isCollapsed={isCollapsed} openSubItems={openSubItems} onOpenSubItems={handleOpenSubItems} />
+          <Subitems
+            isCollapsed={isCollapsed}
+            openSubItems={openSubItems}
+            onOpenSubItems={handleOpenSubItems}
+          />
         </div>
 
         <div>

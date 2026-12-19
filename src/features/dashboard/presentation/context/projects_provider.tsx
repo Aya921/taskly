@@ -44,6 +44,13 @@ export function ProjectsProvider({
     setReloadKey((key) => key + 1);
   }, []);
 
+  const getProjectById = useCallback(
+    (projectId: string) => {
+      return projects.find((project) => project.id === projectId);
+    },
+    [projects],
+  );
+
   const value = useMemo(
     () => ({
       projects,
@@ -51,8 +58,9 @@ export function ProjectsProvider({
       errorMessage,
       hasProjects: projects.length > 0,
       refetch,
+      getProjectById,
     }),
-    [projects, isLoading, errorMessage, refetch],
+    [projects, isLoading, errorMessage, refetch, getProjectById],
   );
 
   return (

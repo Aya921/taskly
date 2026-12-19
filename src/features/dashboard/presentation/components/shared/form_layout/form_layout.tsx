@@ -1,55 +1,50 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "sonner";
-import { InputField } from "../../../../../shared/components/input_field";
-import { TextAreaField } from "../../../../../shared/components/text_area_field";
-import { createProjectUseCase } from "../../../../../di/project_di";
+import { InputField } from "../../../../../../shared/components/input_field";
+import { TextAreaField } from "../../../../../../shared/components/text_area_field";
 import {
   initializeNewProjectSchema,
   type TInitializeNewProjectSchema,
-} from "../../types/initialize_new_project_schema";
-import { AddProjectActions } from "./add_project_actions";
-import { AddProjectIntro } from "./add_project_intro";
-import { useProjects } from "../../hooks/use_projects";
+} from "../../../types/initialize_new_project_schema";
+import type { ProjectEntity } from "../../../../domain/entity/project_entity";
+import { FormActions } from "./form_actions";
+import { FormIntro } from "./form_intro";
 
-export function AddProjectForm() {
+type ProjectFormLayoutProps = {
+  project?: ProjectEntity;
+  onSubmitButtonClick: (
+    data: TInitializeNewProjectSchema,
+  ) => void | Promise<void>;
+  submitButtonText: string;
+};
+
+export function ProjectFormLayout({
+  project,
+  onSubmitButtonClick,
+  submitButtonText,
+}: Readonly<ProjectFormLayoutProps>) {
   const {
     register,
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
-    reset,
     control,
   } = useForm<TInitializeNewProjectSchema>({
     resolver: zodResolver(initializeNewProjectSchema),
     defaultValues: {
-      title: "",
-      description: "",
+      title: project?.name ?? "",
+      description: project?.description ?? "",
     },
     mode: "onChange",
   });
-  const { refetch } = useProjects();
+  // const { refetch } = useProjects();
 
   const onSubmit: SubmitHandler<TInitializeNewProjectSchema> = async (data) => {
-    const response = await createProjectUseCase.execute({
-      name: data.title,
-      description: data.description,
-    });
-
-    if (response.success) {
-      toast.success("Project created successfully");
-      reset();
-      refetch();
-    } else {
-      toast.error(
-        response.error ??
-          "Something went wrong when creating the project. Please try again later",
-      );
-    }
+    await onSubmitButtonClick(data);
   };
 
   return (
     <div className="flex flex-col gap-0 px-0 pb-0 md:gap-8 md:px-8 md:pt-8 md:pb-12">
-      <AddProjectIntro />
+      <FormIntro title={project ? "Edit Project" : "Add Project"} />
 
       <form
         className="flex w-full flex-col gap-6 md:gap-8"
@@ -57,7 +52,7 @@ export function AddProjectForm() {
       >
         <InputField
           label="Project Title"
-          placeholder="Enter your project title"
+          placeholder={project?.name ?? "Enter your project title"}
           autoComplete="projectTitle"
           labelClassName="uppercase"
           required={true}
@@ -66,14 +61,18 @@ export function AddProjectForm() {
         />
         <TextAreaField
           label="Project Description"
-          placeholder="Enter your project description"
+          placeholder={project?.description ?? "Enter your project description"}
           autoComplete="projectDescription"
           optional={true}
           error={errors.description?.message}
           register={register("description")}
           control={control}
         />
-        <AddProjectActions isValid={isValid} isSubmitting={isSubmitting} />
+        <FormActions
+          isValid={isValid}
+          isSubmitting={isSubmitting}
+          submitButtonText={submitButtonText}
+        />
       </form>
     </div>
   );

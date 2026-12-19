@@ -25,17 +25,20 @@ export const DropdownItem = ({
   projectId,
 }: DropdownItemProps) => {
   const [openFlyout, setOpenFlyout] = useState(false);
-  const {projects}=useProjects()
-  const project=projects.find((project)=>project.id===projectId)
+  const { projects } = useProjects();
+  const project = projects.find((project) => project.id === projectId);
   return (
-    <div className="flex w-full flex-col relative ">
-      <div className="flex h-[48px] bg-palette-002 items-center justify-between rounded-[4px] text-label-medium p-3">
-        <button onClick={()=>{
-          if(isCollapsed) setOpenFlyout((prev)=>!prev);
-        }} className=" cursor-pointer flex h-full min-w-0 flex-1 items-center justify-between gap-[12px]">
+    <div className="relative flex w-full flex-col">
+      <div className="flex h-[48px] items-center justify-between rounded-[4px] bg-palette-002 p-3 text-label-medium">
+        <button
+          onClick={() => {
+            if (isCollapsed) setOpenFlyout((prev) => !prev);
+          }}
+          className="flex h-full min-w-0 flex-1 cursor-pointer items-center justify-between gap-[12px]"
+        >
           {icon}
           <p
-            className={`truncate  text-primary-default ${isCollapsed ? "hidden" : ""}`}
+            className={`truncate text-primary-default ${isCollapsed ? "hidden" : ""}`}
           >
             {project?.name}
           </p>
@@ -48,7 +51,7 @@ export const DropdownItem = ({
             onClick={onOpenSubItems}
             aria-expanded={openSubItems}
             aria-label={`Toggle ${title}`}
-            className="flex h-full items-center px-2 cursor-pointer"
+            className="flex h-full cursor-pointer items-center px-2"
           >
             <ArrowLeftIcon
               className={`h-[12px] w-[12px] ${openSubItems ? "rotate-90" : "-rotate-90"}`}
@@ -66,7 +69,7 @@ export const DropdownItem = ({
           {subItems.map((subItem) => (
             <SidebarSubItem
               key={subItem.href}
-             
+
               isCollapsed={isCollapsed}
               icon={subItem.icon}
               title={subItem.title}
@@ -77,7 +80,7 @@ export const DropdownItem = ({
       )}
       {subItems && openFlyout && isCollapsed && (
         <div
-          className={`absolute top-0 ml-4   bg-palette-002 left-full z-50 flex flex-col gap-[4px] min-w-[246px] p-2 rounded-tr-xl rounded-br-xl rounded-bl-xl` }
+          className={`absolute top-0 left-full z-50 ml-4 flex min-w-[246px] flex-col gap-[4px] rounded-tr-xl rounded-br-xl rounded-bl-xl bg-palette-002 p-2`}
         >
           {subItems.map((subItem) => (
             <FlySubitems
@@ -89,8 +92,6 @@ export const DropdownItem = ({
           ))}
         </div>
       )}
-
-
     </div>
   );
 };

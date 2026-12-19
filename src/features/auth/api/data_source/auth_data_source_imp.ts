@@ -11,6 +11,8 @@ import type { UserEntity } from "../../domain/entity/user_entity";
 import { toUserEntity } from "../mapper/to_user_entity";
 import type { UserDTO } from "../dto/login_response/user_dto";
 import { executeRequest } from "../../../../utils/handle_api";
+import type { ForgetPasswordRequestEntity } from "../../domain/entity/forget_password_request_entity";
+import type { ResetPasswordRequestEntity } from "../../domain/entity/reset_password_request_entity";
 
 export class AuthDataSourceImp implements IAuthDataSource {
   private readonly authService: AuthService;
@@ -37,6 +39,29 @@ export class AuthDataSourceImp implements IAuthDataSource {
       requireBody: true,
     });
   }
+
+  async forgetPassword(
+    request: ForgetPasswordRequestEntity,
+  ): Promise<ApiResponse<void>> {
+    return executeRequest({
+      callback: () => this.authService.forgetPassword(request),
+      fallbackError: "Failed to send reset link",
+      mapSuccess: () => undefined,
+      requireBody: false,
+    });
+  }
+
+  async resetPassword(
+    request: ResetPasswordRequestEntity,
+  ): Promise<ApiResponse<void>> {
+    return executeRequest({
+      callback: () => this.authService.resetPassword(request),
+      fallbackError: "Failed to update password",
+      mapSuccess: () => undefined,
+      requireBody: false,
+    });
+  }
+
   async refresh(
     refreshToken: string,
   ): Promise<ApiResponse<LoginResponseEntity>> {

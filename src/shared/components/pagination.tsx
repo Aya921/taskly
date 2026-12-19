@@ -36,7 +36,9 @@ export function Pagination() {
           isValid={true}
           aria-label={item.ariaLabel}
           aria-current={item.isActive ? "page" : undefined}
-          className={item.isActive ? activePageButtonClassName : pageButtonClassName}
+          className={
+            item.isActive ? activePageButtonClassName : pageButtonClassName
+          }
         >
           {item.label}
         </Button>

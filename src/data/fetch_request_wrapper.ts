@@ -7,10 +7,8 @@ import { authEvents } from "./auth_event";
 let refreshPromise: Promise<LoginResponseEntity> | null = null;
 
 async function doRefreshToken(): Promise<LoginResponseEntity> {
-
   const token = getToken();
   if (!token) {
-  
     authEvents.signout();
     throw new Error("Unauthorized");
   }
